@@ -168,7 +168,7 @@ const externalHandlers = {
 };
 export const createN02AIProviderBridge = (): Record<string, SoulMeshCapabilityHandler> => ({
   'ai.generate': executeGenerative,
-  'soul.specialist.generate': message => {
+  'inference.specialist.generate': message => {
     const request = resolveSpecialistGenerationRequest(message);
     const payload = (message.payload ?? {}) as MeshPayload;
     return executeGenerative(
