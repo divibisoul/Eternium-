@@ -8,6 +8,7 @@ on:
       - 'src/soul-neural/N07NeuralBridge.ts'
       - 'src/soul-neural/N07CognitiveBridge.ts'
       - 'api/soul-mesh.ts'
+      - 'api/soul-mesh/peer-client.ts'
       - '.github/workflows/n02-n07-hmac-conformance.yml'
 
 permissions:
