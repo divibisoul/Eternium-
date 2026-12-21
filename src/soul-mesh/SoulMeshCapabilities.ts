@@ -34,7 +34,7 @@ export const SOUL_MESH_CAPABILITIES: SoulMeshCapability[] = [
     request: true, response: true, events: false, owner: 'N02', context: ['request', 'conversation'], tools: []
   },
   {
-    id: 'soul.specialist.generate', version: '1.0', description: 'N07-only text generation with an append-only specialist instruction; native tools remain disabled',
+    id: 'inference.specialist.generate', version: '1.0', description: 'N07-only text generation with an append-only specialist instruction; native tools remain disabled',
     request: true, response: true, events: false, owner: 'N02', context: ['request', 'conversation', 'specialist-agent'], tools: []
   },
   {
