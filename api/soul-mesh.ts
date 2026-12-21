@@ -4,6 +4,7 @@ import { SOUL_MESH_CONTRACT_VERSION } from '../src/soul-mesh/SoulMeshProtocol';
 import { n02CapabilityRuntime, executeN02Agent, n02AgentRegistry } from '../src/soul-mesh/N02CapabilityRuntime';
 import { forwardClareiraToN01, clareiraMetrics } from '../src/soul-mesh/ClareiraBridge';
 import { N02_RESIDENT_AGENT } from '../src/soul-mesh/N02ResidentAgent';
+import { canonicalModernMeshRequest, canonicalLegacyMeshResponse } from '../src/soul-mesh/GoCanonicalJson';
 
 const NUCLEUS_ID = 'N02' as const;
 const NUCLEI = new Set(['N01', 'N02', 'N03', 'N04', 'N05', 'N06', 'N07']);
@@ -71,21 +72,7 @@ function acceptOnce(id: string): boolean {
 }
 
 function canonical(m: MeshMessage, nonce: string): string {
-  return JSON.stringify({
-    protocol: m.protocol,
-    contractVersion: m.contractVersion,
-    id: m.id,
-    correlationId: m.correlationId,
-    source: m.source,
-    target: m.target,
-    kind: m.kind,
-    capability: m.capability ?? '',
-    payload: m.payload,
-    timestamp: m.timestamp,
-    transport: m.meta?.transport,
-    meta: m.meta ?? null,
-    nonce,
-  });
+  return canonicalModernMeshRequest(m, nonce);
 }
 
 function verifyHmac(m: MeshMessage, req: any): boolean {
@@ -157,18 +144,7 @@ function canonicalLegacyResponse(body: {
   contractVersion: string; id: string; correlationId: string; source: string; target: string;
   kind: 'response'|'error'; capability?: string; payload: unknown; timestamp: number;
 }, nonce: string): string {
-  return JSON.stringify({
-    version: '1.0',
-    contractVersion: body.contractVersion,
-    messageId: body.id,
-    source: body.source,
-    target: body.target,
-    timestamp: body.timestamp,
-    nonce,
-    correlationId: body.correlationId,
-    type: body.kind === 'error' ? 'ERROR' : 'TASK_RESULT',
-    payload: { capability: body.capability ?? '', payload: body.payload ?? {} },
-  });
+  return canonicalLegacyMeshResponse(body, nonce);
 }
 
 function signEnvelope(body: any, nonce: string, secret: string): string {
