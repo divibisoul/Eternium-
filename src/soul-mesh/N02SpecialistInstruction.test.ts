@@ -12,7 +12,7 @@ function message(source: SoulMeshMessage['source'], payload: Record<string, unkn
     source,
     target: 'N02',
     kind: 'request',
-    capability: 'soul.specialist.generate',
+    capability: 'inference.specialist.generate',
     payload,
     timestamp: Date.now(),
   };
