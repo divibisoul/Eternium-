@@ -10,6 +10,11 @@ test('NeuralForge and ASC are declared and executable through the canonical runt
   assert.equal(n02CapabilityRuntime.has('asc'), true);
 });
 
+test('N07 specialist generation is declared and executable through the canonical provider bridge', () => {
+  assert.equal(canN02Handle('soul.specialist.generate'), true);
+  assert.equal(n02CapabilityRuntime.has('soul.specialist.generate'), true);
+});
+
 test('N02 capability catalog does not confuse declaration with execution', () => {
   const catalog = getN02CapabilityCatalog();
   const neuralForge = catalog.find(c => c.id === 'neural_forge');
