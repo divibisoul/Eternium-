@@ -1,0 +1,26 @@
+name: N02-N07 Go HMAC conformance
+
+on:
+  pull_request:
+    paths:
+      - 'src/soul-mesh/GoCanonicalJson.ts'
+      - 'src/soul-mesh/N02N07GoHmacConformance.test.ts'
+      - 'src/soul-neural/N07NeuralBridge.ts'
+      - 'src/soul-neural/N07CognitiveBridge.ts'
+      - 'api/soul-mesh.ts'
+      - '.github/workflows/n02-n07-hmac-conformance.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  go-hmac-golden-vectors:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Run N02-N07 Go HMAC golden vectors
+        run: node --experimental-strip-types --test src/soul-mesh/N02N07GoHmacConformance.test.ts
