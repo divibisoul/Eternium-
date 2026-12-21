@@ -13,7 +13,7 @@ const id = (prefix: string): string => {
 };
 
 async function sign(envelope: Record<string, unknown>, secret: string): Promise<string> {
-  if (secret.length < 16) throw new Error('SOUL_MESH_HMAC_SECRET must contain at least 16 characters');
+  if (new TextEncoder().encode(secret).byteLength < 32) throw new Error('SOUL_MESH_HMAC_SECRET must contain at least 32 bytes');
   const unsigned = { ...envelope };
   delete unsigned.hmac;
   const canonical = canonicalLegacyMeshEnvelope(unsigned as {
@@ -59,6 +59,24 @@ export class N07CognitiveBridge {
       const body = await response.json() as Record<string, any>;
       if (!response.ok) throw new Error(String(body.error ?? `N07 Mesh request failed: ${response.status}`));
       if (String(body.correlationId) !== correlationId) throw new Error('N07 correlation mismatch');
+      const nonce = response.headers.get('x-soul-mesh-nonce')?.trim() || String(body.nonce ?? '');
+      const hmacValue = response.headers.get('x-soul-mesh-hmac')?.trim() || String(body.hmac ?? '');
+      if (!nonce || !/^[0-9a-f]{64}$/i.test(hmacValue)) throw new Error('N07 response HMAC headers are missing or invalid');
+      const canonical = canonicalLegacyMeshResponse({
+        contractVersion: String(body.contractVersion ?? CONTRACT),
+        id: String(body.id ?? body.messageId ?? ''),
+        source: String(body.source ?? 'N07'),
+        target: String(body.target ?? 'N02'),
+        timestamp: Number(body.timestamp ?? 0),
+        correlationId: String(body.correlationId ?? ''),
+        kind: String(body.kind ?? 'response'),
+        capability: String(body.capability ?? ''),
+        payload: body.payload ?? {},
+      }, nonce);
+      const key = await crypto.subtle.importKey('raw', new TextEncoder().encode(this.secret), { name: 'HMAC', hash: 'SHA-256' }, false, ['verify']);
+      const signature = Uint8Array.from(hmacValue.match(/.{2}/g) ?? [], byte => Number.parseInt(byte, 16));
+      const verified = await crypto.subtle.verify('HMAC', key, signature, new TextEncoder().encode(canonical));
+      if (!verified) throw new Error('N07 response HMAC verification failed');
       return {
         traceId: String(body.id ?? body.messageId ?? envelope.messageId),
         correlationId,
