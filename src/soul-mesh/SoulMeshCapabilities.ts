@@ -34,6 +34,10 @@ export const SOUL_MESH_CAPABILITIES: SoulMeshCapability[] = [
     request: true, response: true, events: false, owner: 'N02', context: ['request', 'conversation'], tools: []
   },
   {
+    id: 'inference.specialist.generate', version: '1.0', description: 'N07-only text generation with an append-only specialist instruction; native tools remain disabled',
+    request: true, response: true, events: false, owner: 'N02', context: ['request', 'conversation', 'specialist-agent'], tools: []
+  },
+  {
     id: 'gemini.google_search', version: '1.0', description: 'N02 Gemini native Google Search grounding path',
     request: true, response: true, events: false, owner: 'N02', context: ['request', 'conversation', 'web-grounding'], tools: ['googleSearch']
   },

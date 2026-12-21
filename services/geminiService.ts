@@ -78,6 +78,8 @@ export type GeminiNativeToolOptions = {
   enableGoogleMaps?: boolean;
   googleMapsLatitude?: number;
   googleMapsLongitude?: number;
+  /** Append a bounded, N07-authorized specialist instruction without replacing N02 policy. */
+  additionalSystemInstruction?: string;
 };
 
 export function resolveGeminiNativeTools(options: GeminiNativeToolOptions): GeminiNativeTool[] {
@@ -98,6 +100,14 @@ function buildConfig(
   options: Omit<GeminiNativeToolOptions, 'useWebSearch'> = {},
 ): Record<string, unknown> {
   const config: Record<string, unknown> = { systemInstruction, temperature: 0.6 };
+  const appendix = options.additionalSystemInstruction?.trim();
+  if (appendix) {
+    if (appendix.length > 40000) throw new Error('GEMINI_SPECIALIST_INSTRUCTION_TOO_LARGE');
+    config.systemInstruction = systemInstruction
+      + '\n\n--- INÍCIO DA INSTRUÇÃO ESPECIALIZADA AUTORIZADA PELO N07 ---\n'
+      + appendix
+      + '\n--- FIM DA INSTRUÇÃO ESPECIALIZADA ---';
+  }
   const nativeOptions: GeminiNativeToolOptions = { useWebSearch, ...options };
   const nativeTools = resolveGeminiNativeTools(nativeOptions);
   const tools = nativeTools.map(tool => {

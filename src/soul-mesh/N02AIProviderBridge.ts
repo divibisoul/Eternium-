@@ -2,6 +2,7 @@ import { processUserDirective, transcribeAudio, type GeminiNativeToolOptions } f
 import { SystemAspect } from '../../types.ts';
 import { n02CognitivePipeline } from '../cognitive/N02CognitivePipeline';
 import type { SoulMeshMessage } from './SoulMeshProtocol';
+import { resolveSpecialistGenerationRequest } from './N02SpecialistInstruction';
 import { MultimodalCortexHandler } from './handlers/MultimodalCortexHandler';
 import { AutonomousEmbodimentHandler } from './handlers/AutonomousEmbodimentHandler';
 import { BiomolecularDesignerHandler } from './handlers/BiomolecularDesignerHandler';
@@ -167,6 +168,17 @@ const externalHandlers = {
 };
 export const createN02AIProviderBridge = (): Record<string, SoulMeshCapabilityHandler> => ({
   'ai.generate': executeGenerative,
+  'inference.specialist.generate': message => {
+    const request = resolveSpecialistGenerationRequest(message);
+    const payload = (message.payload ?? {}) as MeshPayload;
+    return executeGenerative(
+      { ...message, payload: { ...payload, text: request.text } },
+      undefined,
+      false,
+      false,
+      { additionalSystemInstruction: request.additionalSystemInstruction },
+    );
+  },
   'gemini.google_search': message => executeGenerative(message, 'gemini.google_search', false, true),
   'gemini.code_execution': message => executeGenerative(message, 'gemini.code_execution', true),
   'gemini.url_context': message => {
