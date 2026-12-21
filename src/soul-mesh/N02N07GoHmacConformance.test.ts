@@ -137,7 +137,7 @@ test('N02 active peer client signs Go-compatible requests and verifies Go-compat
     assert.ok(address && typeof address === 'object');
     process.env.SOUL_MESH_N03_URL = `http://127.0.0.1:${address.port}/api/soul-mesh`;
 
-    const { requestPeerCapability } = await import('./peer-client.ts');
+    const { requestPeerCapability } = await import('../../api/soul-mesh/peer-client.ts');
     const result = await requestPeerCapability('N03', 'mesh.ping', { probe: 'N02_PEER_CLIENT_GO_HMAC' }, 5000, 0);
     if (serverFailure) throw serverFailure;
     assert.equal(result.source, 'N03');
