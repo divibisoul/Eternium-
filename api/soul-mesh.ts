@@ -198,7 +198,7 @@ export default async function handler(req:any,res:any) {
     return res.status(out.status).json(out.body);
   }
   if (m.capability === 'mesh.ping' || m.capability === 'mesh.health') {
-    const out = envelope(m, 'response', { ok:true, nucleus:NUCLEUS_ID, handler:m.capability, processedAt:Date.now() });
+    const out = envelope(m, 'response', { ok:true, nucleus:NUCLEUS_ID, handler:m.capability, status:'online', processedAt:Date.now() });
     return res.status(out.status).json(out.body);
   }
   if (m.capability === 'mesh.describe') {
