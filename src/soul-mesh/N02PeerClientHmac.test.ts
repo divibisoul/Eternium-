@@ -124,3 +124,67 @@ test('N02 peer client fails closed for HMAC secrets shorter than 32 bytes', asyn
     else process.env.SOUL_MESH_HMAC_SECRET = previousSecret;
   }
 });
+
+
+test('N02 selects the dedicated N07 peer key for request and response HMAC', async () => {
+  const previousUrl = process.env.SOUL_MESH_N07_URL;
+  const previousSecret = process.env.SOUL_MESH_HMAC_SECRET;
+  const previousPeerSecret = process.env.SOUL_MESH_PEER_KEY_N07;
+  const previousFetch = globalThis.fetch;
+  const sharedSecret = 'n02-shared-mesh-secret-2026-32-byte-key';
+  const peerSecret = 'n02-n07-exclusive-peer-secret-2026-32-byte';
+  process.env.SOUL_MESH_N07_URL = 'http://n07.example.test/api/soul-mesh';
+  process.env.SOUL_MESH_HMAC_SECRET = sharedSecret;
+  process.env.SOUL_MESH_PEER_KEY_N07 = peerSecret;
+
+  try {
+    const { requestPeerCapability, getMeshSigningSecret } = await import('../../api/soul-mesh/peer-client.ts');
+    assert.equal(getMeshSigningSecret('N07'), peerSecret);
+    assert.equal(getMeshSigningSecret('N01'), sharedSecret);
+
+    globalThis.fetch = async (_input, init) => {
+      const headers = new Headers(init?.headers);
+      const request = JSON.parse(String(init?.body)) as Record<string, unknown>;
+      const nonce = String(headers.get('x-soul-mesh-nonce') ?? '');
+      const suppliedHmac = String(headers.get('x-soul-mesh-hmac') ?? '');
+      const expectedHmac = createHmac('sha256', peerSecret)
+        .update(canonicalRequest(request, nonce), 'utf8')
+        .digest('hex');
+      assert.equal(suppliedHmac, expectedHmac);
+
+      const response = {
+        protocol: 'soul-mesh/1',
+        contractVersion: '1.1.0',
+        id: randomUUID(),
+        correlationId: request.correlationId,
+        source: 'N07',
+        target: 'N02',
+        kind: 'response',
+        capability: request.capability,
+        payload: { accepted: true, finding_id: 'RGO-N02-001' },
+        timestamp: Date.now(),
+        nonce: randomUUID().replaceAll('-', '').padEnd(32, '0').slice(0, 32),
+      } as Record<string, unknown>;
+      response.hmac = createHmac('sha256', peerSecret)
+        .update(canonicalLegacyResponse(response, String(response.nonce)), 'utf8')
+        .digest('hex');
+      return new Response(JSON.stringify(response), {
+        status: 200,
+        headers: { 'content-type': 'application/json' },
+      });
+    };
+
+    const response = await requestPeerCapability('N07', 'rgo.finding.ingest', { finding_id: 'RGO-N02-001' });
+    assert.equal(response.source, 'N07');
+    assert.equal((response.payload as Record<string, unknown>).accepted, true);
+  } finally {
+    globalThis.fetch = previousFetch;
+    if (previousUrl === undefined) delete process.env.SOUL_MESH_N07_URL;
+    else process.env.SOUL_MESH_N07_URL = previousUrl;
+    if (previousSecret === undefined) delete process.env.SOUL_MESH_HMAC_SECRET;
+    else process.env.SOUL_MESH_HMAC_SECRET = previousSecret;
+    if (previousPeerSecret === undefined) delete process.env.SOUL_MESH_PEER_KEY_N07;
+    else process.env.SOUL_MESH_PEER_KEY_N07 = previousPeerSecret;
+  }
+});
+
