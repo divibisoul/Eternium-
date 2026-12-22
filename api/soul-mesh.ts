@@ -149,7 +149,7 @@ function canonicalLegacyResponse(body: {
 
 function signEnvelope(body: any, nonce: string, secret: string): string {
   if (Buffer.byteLength(secret, 'utf8') < 32) throw new Error('SOUL_MESH_HMAC_SECRET_TOO_SHORT');
-  return createHmac('sha256', secret).update(canonicalLegacyResponse(body, nonce), 'utf8').digest('hex');
+  return createHmac('sha256', secret).update(canonicalModernMeshRequest(body as MeshMessage, nonce), 'utf8').digest('hex');
 }
 
 const envelope = (m: MeshMessage, kind: 'response'|'error', payload: unknown, status = 200) => {
