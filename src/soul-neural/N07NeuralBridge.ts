@@ -32,6 +32,8 @@ export type NeuralResponse = {
   parameters?: NeuralParameters;
 };
 
+import { canonicalModernMeshRequest, canonicalLegacyMeshResponse } from '../soul-mesh/GoCanonicalJson';
+
 type CanonicalEnvelope = {
   protocol: "soul-mesh/1";
   contractVersion: "1.1.0";
@@ -60,39 +62,21 @@ const id = (prefix: string): string => {
 };
 
 function canonicalWire(value: CanonicalEnvelope): string {
-  return JSON.stringify({
-    protocol: value.protocol,
-    contractVersion: value.contractVersion,
-    id: value.id,
-    correlationId: value.correlationId,
-    source: value.source,
-    target: value.target,
-    kind: value.kind,
-    capability: value.capability,
-    payload: value.payload,
-    timestamp: value.timestamp,
-    transport: null,
-    meta: null,
-    nonce: value.nonce,
-  });
+  return canonicalModernMeshRequest(value, value.nonce);
 }
 
 function canonicalLegacyResponse(value: Record<string, unknown>, nonce: string): string {
-  return JSON.stringify({
-    version: "1.0",
+  return canonicalLegacyMeshResponse({
     contractVersion: CONTRACT,
-    messageId: String(value.id ?? value.messageId ?? ""),
-    source: "N07",
-    target: "N02",
+    id: String(value.id ?? value.messageId ?? ''),
+    source: 'N07',
+    target: 'N02',
     timestamp: Number(value.timestamp ?? 0),
-    nonce,
-    correlationId: String(value.correlationId ?? ""),
-    type: String(value.kind ?? "response") === "error" ? "ERROR" : "TASK_RESULT",
-    payload: {
-      capability: String(value.capability ?? ""),
-      payload: value.payload ?? {},
-    },
-  });
+    correlationId: String(value.correlationId ?? ''),
+    kind: String(value.kind ?? 'response'),
+    capability: String(value.capability ?? ''),
+    payload: value.payload ?? {},
+  }, nonce);
 }
 
 async function hmacHex(data: string, secret: string): Promise<string> {
