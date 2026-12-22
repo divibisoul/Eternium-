@@ -81,7 +81,7 @@ test('N02 legacy response canonicalization matches the N07 Go golden vector', ()
 });
 
 
-test('N02 active peer client signs Go-compatible requests and verifies Go-compatible responses', async () => {
+test('N02 active peer client signs Go-compatible requests and verifies modern responses from N01-N06 peers', async () => {
   const { createServer } = await import('node:http');
   const previousUrl = process.env.SOUL_MESH_N03_URL;
   const previousSecret = process.env.SOUL_MESH_HMAC_SECRET;
@@ -115,7 +115,7 @@ test('N02 active peer client signs Go-compatible requests and verifies Go-compat
         nonce: 'n03-response-vector-nonce',
       };
       const hmac = createHmac('sha256', serverSecret)
-        .update(canonicalLegacyMeshResponse(unsignedResponse, unsignedResponse.nonce), 'utf8')
+        .update(canonicalModernMeshRequest(unsignedResponse, unsignedResponse.nonce), 'utf8')
         .digest('hex');
       response.writeHead(200, { 'content-type': 'application/json' });
       response.end(JSON.stringify({ ...unsignedResponse, hmac }));
