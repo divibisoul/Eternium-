@@ -37,7 +37,9 @@ test('capability endpoint reports handler, provider, auth, test and E2E evidence
     assert.equal(autonomous.readiness.providerConfigured, true);
     assert.equal(autonomous.readiness.providerConnection, 'NOT_PROBED');
     assert.equal(autonomous.readiness.authMode, 'HMAC_CONFIGURED');
-    assert.equal(autonomous.readiness.behaviorTested, false);
+    assert.equal(autonomous.readiness.behaviorTest, 'STUBBED_PROVIDER_BEHAVIOR');
+    assert.equal(autonomous.readiness.behaviorTested, true);
+    assert.ok(autonomous.readiness.reasons.includes('PROVIDER_CONNECTION_NOT_VERIFIED'));
     assert.equal(autonomous.readiness.upstreamIntegrated, false);
 
     assert.equal(internal.status, 'DEGRADED');
