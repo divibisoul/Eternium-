@@ -16,6 +16,8 @@
     "gemini_dependent": 24,
     "local": 5,
     "direct_behavior_tested": 2,
+    "stubbed_provider_behavior_tested": 19,
+    "behavior_tested_total": 21,
     "registration_and_agent_boundary_tested": 2,
     "live_provider_e2e_validated": 0,
     "upstream_integrated": 0
@@ -303,7 +305,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -322,7 +324,7 @@
         "src/soul-mesh/handlers/MultimodalCortexHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -338,7 +340,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -357,7 +359,7 @@
         "src/soul-mesh/handlers/AutonomousEmbodimentHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -373,7 +375,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -392,7 +394,7 @@
         "src/soul-mesh/handlers/BiomolecularDesignerHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -408,7 +410,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -426,7 +428,7 @@
         "src/soul-mesh/handlers/RealitySynthesisHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -442,7 +444,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -460,7 +462,7 @@
         "src/soul-mesh/handlers/StrategicPlanningHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -476,7 +478,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -494,7 +496,7 @@
         "src/soul-mesh/handlers/AdaptationModuleHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -510,7 +512,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -528,7 +530,7 @@
         "src/soul-mesh/handlers/ScreHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -544,7 +546,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -562,7 +564,7 @@
         "src/soul-mesh/handlers/EcasHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -578,7 +580,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -596,7 +598,7 @@
         "src/soul-mesh/handlers/EusHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -612,7 +614,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -630,7 +632,7 @@
         "src/soul-mesh/handlers/MlfgHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -646,7 +648,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -664,7 +666,7 @@
         "src/soul-mesh/handlers/EmergentCognitionHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -680,7 +682,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -698,7 +700,7 @@
         "src/soul-mesh/handlers/SkillAcquisitionHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -714,7 +716,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -732,7 +734,7 @@
         "src/soul-mesh/handlers/UciHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -748,7 +750,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -766,7 +768,7 @@
         "src/soul-mesh/handlers/EthicalGovernanceHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -782,7 +784,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -800,7 +802,7 @@
         "src/soul-mesh/handlers/StrategicDefenseHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -816,7 +818,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -834,7 +836,7 @@
         "src/soul-mesh/handlers/ExistentialSafetyHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -850,7 +852,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -868,7 +870,7 @@
         "src/soul-mesh/handlers/ScientificReasoningHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -884,7 +886,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -902,7 +904,7 @@
         "src/soul-mesh/handlers/EinsteinQuantumHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
@@ -948,7 +950,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_ONLY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -966,7 +968,7 @@
         "src/soul-mesh/handlers/CotDrcHandler.ts"
       ],
       "test_evidence": [
-        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
       ]
     },
     {
