@@ -6,6 +6,7 @@ on:
       - ".gitmodules"
       - "docs/N02-EXTERNAL-OPEN-SOURCE-REGISTRY.json"
       - "external/upstream/**"
+      - "integrations/soul-upstream/**"
       - ".github/workflows/n02-external-upstream-integrity.yml"
   pull_request:
     paths:
@@ -30,9 +31,19 @@ jobs:
           set -euo pipefail
           test -f .gitmodules
           count="$(git config --file .gitmodules --name-only --get-regexp '^submodule\..*\.path$' | wc -l | tr -d ' ')"
-          test "$count" -eq 13
-          git submodule status --recursive
+          test "$count" -eq 20
           while IFS= read -r path; do
+            case "$path" in
+              external/upstream/*|integrations/soul-upstream/*) ;;
+              *) echo "Unexpected submodule path: $path"; exit 1 ;;
+            esac
             test -d "$path"
             test -e "$path/.git" || test -f "$path/.git"
-          done < <(git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}')
+          done < <(git config --file .gitmodules --get-regexp '^submodule\..*\.path
+ | awk '{print $2}')
+          status="$(git submodule status --recursive)"
+          printf '%s\n' "$status"
+          if printf '%s\n' "$status" | grep -E '^[+-U]'; then
+            echo "Submodule checkout does not match the pinned gitlinks."
+            exit 1
+          fi
