@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { n02CapabilityRuntime } from './N02CapabilityRuntime';
+import { getN02CapabilityCatalog } from './N02CapabilityCatalog';
 import {
   N02_CAPABILITY_EVIDENCE,
   evaluateN02CapabilityReadiness,
@@ -76,4 +77,16 @@ test('N02 readiness does not equate a Gemini wrapper with a validated capability
   assert.equal(geminiWrapper.behaviorTested, false);
   assert.equal(geminiWrapper.e2eValidated, false);
   assert.equal(missingHandler.status, 'UNAVAILABLE');
+});
+
+test('N02 catalog labels registered handlers separately from validated capabilities', () => {
+  const catalog = getN02CapabilityCatalog();
+  const wrapper = catalog.find(item => item.id === 'autonomous_embodiment');
+  const local = catalog.find(item => item.id === 'cot_arhd');
+  assert.equal(wrapper?.execution, 'handler_registered');
+  assert.equal(wrapper?.executionEvidence, 'HANDLER_REGISTERED');
+  assert.equal(wrapper?.validation, 'UNVERIFIED');
+  assert.equal(wrapper?.readiness.e2eValidated, false);
+  assert.equal(local?.execution, 'handler_registered');
+  assert.equal(local?.validation, 'BEHAVIOR_TESTED');
 });
