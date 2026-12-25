@@ -1,6 +1,36 @@
 import { processUserDirective, transcribeAudio, type GeminiNativeToolOptions } from '../../services/geminiService.ts';
 import { SystemAspect } from '../../types.ts';
 import { n02CognitivePipeline } from '../cognitive/N02CognitivePipeline';
+
+type N02GeminiProviderTestOverride = {
+  processUserDirective?: (...args: any[]) => Promise<any>;
+  transcribeAudio?: (audioBase64: string, mimeType: string) => Promise<string>;
+};
+
+let n02GeminiProviderTestOverride: N02GeminiProviderTestOverride | null = null;
+
+/** Test-only injection. Production callers cannot replace Gemini or audio transcription. */
+export function setN02GeminiProviderOverrideForTests(override: N02GeminiProviderTestOverride): () => void {
+  const env = (globalThis as any).process?.env ?? {};
+  if (env.NODE_ENV !== 'test') throw new Error('N02_GEMINI_PROVIDER_OVERRIDE_TEST_ONLY');
+  const previous = n02GeminiProviderTestOverride;
+  n02GeminiProviderTestOverride = override;
+  return () => { n02GeminiProviderTestOverride = previous; };
+}
+
+async function callProcessUserDirective(...args: any[]): Promise<any> {
+  if (n02GeminiProviderTestOverride?.processUserDirective) {
+    return n02GeminiProviderTestOverride.processUserDirective(...args);
+  }
+  return processUserDirective(...args as Parameters<typeof processUserDirective>);
+}
+
+async function callTranscribeAudio(audioBase64: string, mimeType: string): Promise<string> {
+  if (n02GeminiProviderTestOverride?.transcribeAudio) {
+    return n02GeminiProviderTestOverride.transcribeAudio(audioBase64, mimeType);
+  }
+  return transcribeAudio(audioBase64, mimeType);
+}
 import type { SoulMeshMessage } from './SoulMeshProtocol';
 import { MultimodalCortexHandler } from './handlers/MultimodalCortexHandler';
 import { AutonomousEmbodimentHandler } from './handlers/AutonomousEmbodimentHandler';
@@ -117,7 +147,7 @@ function normalizeContents(payload: MeshPayload): any[] {
 async function executeGenerative(message: SoulMeshMessage, forcedCapability?: string, enableCodeExecution = false, forceWebSearch = false, nativeToolOptions: Omit<GeminiNativeToolOptions, 'useWebSearch'> = {}) {
   const payload = (message.payload ?? {}) as MeshPayload;
   const context = await n02CognitivePipeline.process(inputText(payload), message.correlationId);
-  const response = await processUserDirective(
+  const response = await callProcessUserDirective(
     normalizeMode(payload.mode),
     normalizeContents(payload),
     Boolean(payload.useWebSearch) || forceWebSearch,
@@ -207,7 +237,7 @@ export const createN02AIProviderBridge = (): Record<string, SoulMeshCapabilityHa
     const mimeType = payload.mimeType?.trim();
     if (!audioBase64 || !mimeType) throw new Error('ACAI_AUDIO_INPUT_REQUIRED');
 
-    const transcript = await transcribeAudio(audioBase64, mimeType);
+    const transcript = await callTranscribeAudio(audioBase64, mimeType);
     const context = await n02CognitivePipeline.process(transcript, message.correlationId);
     const response = await processUserDirective(
       normalizeMode(payload.mode),
