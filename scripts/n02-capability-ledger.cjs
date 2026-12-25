@@ -18,7 +18,8 @@ const bridgeSource=source('src/soul-mesh/N02AIProviderBridge.ts');
 const handlerIds=[...new Set(quotedKeys(bridgeSource))];
 const personaIds=['mpvs','neural_forge','asc','bnc_v2','einstein_code'].filter(id=>source('services/geminiService.ts').includes("'"+id+"'"));
 const aliases={bnc_v2:'neural.bnc_v2',csae:'cognitive.csae',dcrs:'resource.dcrs'};
-const specialRoutes=['mesh.handshake','mesh.describe','mesh.ping','mesh.health','octacore.execute','clareira.ingest','clareira.metrics'];
+const specialRoutes=['mesh.handshake','mesh.describe','mesh.ping','mesh.health','mesh.peer.ping','octacore.execute','clareira.ingest','clareira.metrics'];
+const conditionalRoutes=['ai.generate.ollama'];
 const behaviorTestMarkers={
   cot_arhd:/new CotArhdHandler\(\)\.handle/,
   cot_area:/new CotAreaHandler\(\)\.handle/,
@@ -39,6 +40,7 @@ const catalog=catalogIds.map(id=>{
   const providerWrapped=bridgeSource.includes("'"+runtimeId+"': createExternalProvider");
   let state='CATALOG_ONLY';
   if(handler)state='HANDLER_REGISTERED';
+  else if(conditionalRoutes.includes(id))state='CONDITIONAL_ROUTE_NOT_VERIFIED';
   else if(special)state='SPECIAL_ROUTE_PRESENT_NOT_VERIFIED';
   else if(declared)state='DECLARED_NO_HANDLER';
   else if(persona)state='PERSONA_ONLY';
@@ -77,6 +79,7 @@ console.log(JSON.stringify({
   catalogCount:catalog.length,
   handlerRegistered:catalog.filter(x=>x.state==='HANDLER_REGISTERED').length,
   specialRoutePresentNotVerified:catalog.filter(x=>x.state==='SPECIAL_ROUTE_PRESENT_NOT_VERIFIED').length,
+  conditionalRouteNotVerified:catalog.filter(x=>x.state==='CONDITIONAL_ROUTE_NOT_VERIFIED').length,
   declaredNoHandler:catalog.filter(x=>x.state==='DECLARED_NO_HANDLER').length,
   unitBehaviorTested:catalog.filter(x=>x.testEvidence==='UNIT_BEHAVIOR_TESTED').length,
   testReferenceOnly:catalog.filter(x=>x.testEvidence==='TEST_REFERENCE_ONLY').length,
