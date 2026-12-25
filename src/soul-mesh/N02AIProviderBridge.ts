@@ -2,7 +2,32 @@ import { processUserDirective, transcribeAudio, type GeminiNativeToolOptions } f
 import { SystemAspect } from '../../types.ts';
 import { n02CognitivePipeline } from '../cognitive/N02CognitivePipeline';
 
-type N02GeminiProviderTestOverride = {
+
+import type { SoulMeshMessage } from './SoulMeshProtocol';
+import { MultimodalCortexHandler } from './handlers/MultimodalCortexHandler';
+import { AutonomousEmbodimentHandler } from './handlers/AutonomousEmbodimentHandler';
+import { BiomolecularDesignerHandler } from './handlers/BiomolecularDesignerHandler';
+import { RealitySynthesisHandler } from './handlers/RealitySynthesisHandler';
+import { StrategicPlanningHandler } from './handlers/StrategicPlanningHandler';
+import { AdaptationModuleHandler } from './handlers/AdaptationModuleHandler';
+import { ScreHandler } from './handlers/ScreHandler';
+import { EcasHandler } from './handlers/EcasHandler';
+import { EusHandler } from './handlers/EusHandler';
+import { MlfgHandler } from './handlers/MlfgHandler';
+import { EmergentCognitionHandler } from './handlers/EmergentCognitionHandler';
+import { SkillAcquisitionHandler } from './handlers/SkillAcquisitionHandler';
+import { UciHandler } from './handlers/UciHandler';
+import { EthicalGovernanceHandler } from './handlers/EthicalGovernanceHandler';
+import { StrategicDefenseHandler } from './handlers/StrategicDefenseHandler';
+import { ExistentialSafetyHandler } from './handlers/ExistentialSafetyHandler';
+import { ScientificReasoningHandler } from './handlers/ScientificReasoningHandler';
+import { EinsteinQuantumHandler } from './handlers/EinsteinQuantumHandler';
+import { CotArhdHandler } from './handlers/CotArhdHandler';
+import { CotDrcHandler } from './handlers/CotDrcHandler';
+import { CotAreaHandler } from './handlers/CotAreaHandler';
+import type { SoulMeshCapabilityHandler } from './SoulMeshCapabilityExecutor';
+
+export type N02GeminiProviderTestOverride = {
   processUserDirective?: (...args: any[]) => Promise<any>;
   transcribeAudio?: (audioBase64: string, mimeType: string) => Promise<string>;
 };
@@ -31,29 +56,6 @@ async function callTranscribeAudio(audioBase64: string, mimeType: string): Promi
   }
   return transcribeAudio(audioBase64, mimeType);
 }
-import type { SoulMeshMessage } from './SoulMeshProtocol';
-import { MultimodalCortexHandler } from './handlers/MultimodalCortexHandler';
-import { AutonomousEmbodimentHandler } from './handlers/AutonomousEmbodimentHandler';
-import { BiomolecularDesignerHandler } from './handlers/BiomolecularDesignerHandler';
-import { RealitySynthesisHandler } from './handlers/RealitySynthesisHandler';
-import { StrategicPlanningHandler } from './handlers/StrategicPlanningHandler';
-import { AdaptationModuleHandler } from './handlers/AdaptationModuleHandler';
-import { ScreHandler } from './handlers/ScreHandler';
-import { EcasHandler } from './handlers/EcasHandler';
-import { EusHandler } from './handlers/EusHandler';
-import { MlfgHandler } from './handlers/MlfgHandler';
-import { EmergentCognitionHandler } from './handlers/EmergentCognitionHandler';
-import { SkillAcquisitionHandler } from './handlers/SkillAcquisitionHandler';
-import { UciHandler } from './handlers/UciHandler';
-import { EthicalGovernanceHandler } from './handlers/EthicalGovernanceHandler';
-import { StrategicDefenseHandler } from './handlers/StrategicDefenseHandler';
-import { ExistentialSafetyHandler } from './handlers/ExistentialSafetyHandler';
-import { ScientificReasoningHandler } from './handlers/ScientificReasoningHandler';
-import { EinsteinQuantumHandler } from './handlers/EinsteinQuantumHandler';
-import { CotArhdHandler } from './handlers/CotArhdHandler';
-import { CotDrcHandler } from './handlers/CotDrcHandler';
-import { CotAreaHandler } from './handlers/CotAreaHandler';
-import type { SoulMeshCapabilityHandler } from './SoulMeshCapabilityExecutor';
 
 type MeshPayload = {
   contents?: unknown;
