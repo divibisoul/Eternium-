@@ -23,7 +23,7 @@ test('capability endpoint reports handler, provider, auth, test and E2E evidence
     assert.equal(code, 200);
     const arhd = body.capabilities.find((x: any) => x.id === 'cot_arhd');
     const autonomous = body.capabilities.find((x: any) => x.id === 'autonomous_embodiment');
-    const csae = body.capabilities.find((x: any) => x.id === 'cognitive.csae');
+    const csae = body.capabilities.find((x: any) => x.id === 'csae');
     const internal = body.capabilities.find((x: any) => x.id === 'ai.generate');
 
     assert.equal(arhd.status, 'AVAILABLE');
