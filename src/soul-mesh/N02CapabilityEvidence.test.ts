@@ -88,7 +88,7 @@ test('N02 catalog labels registered handlers separately from validated capabilit
   const catalog = getN02CapabilityCatalog();
   const wrapper = catalog.find(item => item.id === 'autonomous_embodiment');
   const local = catalog.find(item => item.id === 'cot_arhd');
-  const localCore = catalog.find(item => item.id === 'cognitive.csae');
+  const localCore = catalog.find(item => item.id === 'csae');
   assert.equal(wrapper?.execution, 'handler_registered');
   assert.equal(wrapper?.executionEvidence, 'HANDLER_REGISTERED');
   assert.equal(wrapper?.validation, 'BEHAVIOR_TESTED');
