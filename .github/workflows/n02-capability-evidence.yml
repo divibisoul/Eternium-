@@ -34,6 +34,13 @@ jobs:
       - run: npm install --no-audit --no-fund
       - name: Build evidence ledger
         run: node scripts/n02-capability-ledger.cjs
+      - name: Upload N02 evidence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n02-capability-evidence-ledger
+          path: artifacts/n02-capability-ledger.json
+          if-no-files-found: warn
       - name: Run N02 evidence and runtime tests
         run: npx tsx --test src/soul-mesh/N02CapabilityEvidence.test.ts src/soul-mesh/N02FunctionalCapabilities.test.ts src/soul-mesh/N02CatalogOnlyHandlers.test.ts api/n02-runtime-status.test.ts api/capabilities-readiness.test.ts
       - name: Build application
