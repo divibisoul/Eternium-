@@ -60,7 +60,7 @@ const suspiciousMathRandomTelemetry=[];
 for(const [p,s] of text){if(!s.includes('Math.random'))continue;const lower=s.toLowerCase();if(/metric|cpu|memory|latency|score|status|plasticity|density|bandwidth|cognitive/.test(lower))suspiciousMathRandomTelemetry.push({file:p,reason:'Math.random appears in a file containing operational or telemetry terms'});}
 const explicitSimulationMarkers=[];
 for(const [p,s] of text){if(/simulate|fake entropy|random metric|fabricated telemetry|synthetic success/i.test(s))explicitSimulationMarkers.push({file:p});}
-const meshHandlerGaps=meshIds.filter(id=>!handlerIds.includes(id)&&!specialRoutes.includes(id));
+const meshHandlerGaps=meshIds.filter(id=>!handlerIds.includes(id)&&!specialRoutes.includes(id)&&!conditionalRoutes.includes(id));
 const summary={
   generatedAt:new Date().toISOString(),
   branch:git(['branch','--show-current']),
