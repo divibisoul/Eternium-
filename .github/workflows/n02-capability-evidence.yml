@@ -1,0 +1,39 @@
+name: N02 Capability Evidence
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'data/n02-capability-evidence.json'
+      - 'src/soul-mesh/N02CapabilityReadiness.ts'
+      - 'src/soul-mesh/N02CapabilityRuntime.ts'
+      - 'src/soul-mesh/N02CapabilityCatalog.ts'
+      - 'src/soul-mesh/N02CapabilityEvidence.test.ts'
+      - 'src/soul-mesh/N02FunctionalCapabilities.test.ts'
+      - 'src/soul-mesh/N02CatalogOnlyHandlers.test.ts'
+      - 'api/capabilities.ts'
+      - 'api/capabilities-readiness.test.ts'
+      - 'api/n02-runtime-status.test.ts'
+      - 'scripts/n02-capability-ledger.cjs'
+      - 'tsconfig.json'
+      - '.github/workflows/n02-capability-evidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Build evidence ledger
+        run: node scripts/n02-capability-ledger.cjs
+      - name: Run N02 evidence and runtime tests
+        run: npx tsx --test src/soul-mesh/N02CapabilityEvidence.test.ts src/soul-mesh/N02FunctionalCapabilities.test.ts src/soul-mesh/N02CatalogOnlyHandlers.test.ts api/n02-runtime-status.test.ts api/capabilities-readiness.test.ts
+      - name: Build application
+        run: npm run build
