@@ -23,6 +23,7 @@ test('capability endpoint reports handler, provider, auth, test and E2E evidence
     assert.equal(code, 200);
     const arhd = body.capabilities.find((x: any) => x.id === 'cot_arhd');
     const autonomous = body.capabilities.find((x: any) => x.id === 'autonomous_embodiment');
+    const csae = body.capabilities.find((x: any) => x.id === 'cognitive.csae');
     const internal = body.capabilities.find((x: any) => x.id === 'ai.generate');
 
     assert.equal(arhd.status, 'AVAILABLE');
@@ -30,6 +31,12 @@ test('capability endpoint reports handler, provider, auth, test and E2E evidence
     assert.equal(arhd.readiness.provider, 'LOCAL_DETERMINISTIC');
     assert.equal(arhd.readiness.behaviorTested, true);
     assert.equal(arhd.readiness.e2eValidated, false);
+
+    assert.equal(csae.status, 'AVAILABLE');
+    assert.equal(csae.readiness.provider, 'LOCAL_COGNITIVE_PIPELINE');
+    assert.equal(csae.readiness.behaviorTest, 'DIRECT_BEHAVIOR');
+    assert.equal(csae.readiness.behaviorTested, true);
+    assert.equal(csae.readiness.e2eValidated, false);
 
     assert.equal(autonomous.status, 'DEGRADED');
     assert.equal(autonomous.readiness.handlerRegistered, true);
