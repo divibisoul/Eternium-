@@ -1,4 +1,5 @@
 name: N02 Capability Evidence
+run-name: N02 evidence validation — ${{ github.sha }}
 
 concurrency:
   group: n02-capability-evidence-${{ github.ref }}
