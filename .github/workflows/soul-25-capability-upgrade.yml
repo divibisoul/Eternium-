@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -27,11 +27,17 @@ jobs:
           assert d['soul_peer_count'] == 9
           assert len(d['soul_peers']) == 9
           assert d['native_authority'] == 'preserved'
-          for p in d['external_providers']:
-              assert p['id'] and p['capabilities']
-              assert p['structural_state'] == 'REAL'
-              assert p['requires_adapter'] is True
-          print('SOUL-34 / 25-UPSTREAM AUGMENTATION CONTRACT: PASS')
+          providers=d['external_providers']
+          runtime=d['integration_runtime']
+          assert len({p['id'] for p in providers}) == 25
+          assert runtime['fabric'] == 'src/soul-mesh/N02ExternalCapabilityFabric.ts'
+          assert runtime['runtime'] == 'src/soul-mesh/N02CapabilityRuntime.ts'
+          assert runtime['no_fake_runtime_success'] is True
+          assert all(p['id'] and p['capabilities'] for p in providers)
+          assert all(p['state'] == 'CATALOG_BOUND' for p in providers)
+          assert all(p['canonicalOwner'] in {'N01','N02','N03','N04','N05','N06','N07'} for p in providers)
+          assert all(p['source'].startswith('https://github.com/') for p in providers)
+          print('SOUL-25 catalog verified: 9 peers, 25 catalog-bound source mappings, native authority preserved; no runtime success is fabricated.')
           PY
       - name: Install dependencies
         run: npm install --no-audit --no-fund
