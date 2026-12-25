@@ -24,9 +24,12 @@ export interface N02ProviderReadiness {
 export const N02_CAPABILITY_EVIDENCE = evidenceDocument.capabilities;
 export type N02CapabilityEvidence = (typeof N02_CAPABILITY_EVIDENCE)[number];
 
-const evidenceById = new Map<string, N02CapabilityEvidence>(
-  N02_CAPABILITY_EVIDENCE.map((item) => [item.id, item]),
-);
+const evidenceById = new Map<string, N02CapabilityEvidence>();
+
+for (const item of N02_CAPABILITY_EVIDENCE) {
+  evidenceById.set(item.id, item);
+  evidenceById.set(item.runtime_id, item);
+}
 
 export function getN02CapabilityEvidence(id: string): N02CapabilityEvidence | undefined {
   return evidenceById.get(id);
