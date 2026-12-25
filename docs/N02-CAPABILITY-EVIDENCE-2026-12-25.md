@@ -12,19 +12,21 @@ The historical UI catalog contains 29 capability records: 8 core routes and 21 e
 | Handler registrations mapped | 29 |
 | Gemini-dependent handlers | 24 |
 | Local handlers | 5 |
-| Direct behavior tests | 2 |
-| Registration/agent-boundary tests | 2 |
+| Direct local behavior tests | 2 |
+| Stubbed-provider behavior tests (19 Gemini wrappers) | 19 |
+| Total behavior-tested handlers | 21 |
+| Registration/agent-boundary tests (core routes) | 2 |
 | Capability-specific live E2E validations | 0 |
 | Named upstream integrations proven | 0 |
 
-The 21 handler files are wrappers over the shared Gemini service (19) or local deterministic logic (2). The named upstream projects in `docs/N02-OSS-TRIAGE-ROUTING.json` are provenance/triage references; the 21 handler files do not call those upstream services directly. The two direct behavior tests cover COT-ARHD and COT-AREA. NeuralForge and ASC have registration/agent-boundary tests, not direct behavior or live provider tests.
+The 21 handler files are wrappers over the shared Gemini service (19) or local deterministic logic (2). The named upstream projects in `docs/N02-OSS-TRIAGE-ROUTING.json` are provenance/triage references; the 21 handler files do not call those upstream services directly. The two direct local behavior tests cover COT-ARHD and COT-AREA. The 19 Gemini-backed external wrappers now have deterministic stub-provider behavior tests; these exercise handler parsing and output assembly without contacting Gemini. NeuralForge and ASC have registration/agent-boundary tests, not direct handler behavior or live provider tests.
 
 ## Status semantics
 
 - `handler_registered`: the capability has a dispatchable function in the N02 runtime.
 - `provider_configured`: required environment configuration exists. This is not proof that the provider is reachable or that the key is valid.
 - `provider_connection: NOT_PROBED`: no live health probe was performed.
-- `behavior_tested`: a test invokes the capability and asserts meaningful behavior. Registration-only tests do not qualify.
+- `behavior_tested`: a direct local test or a deterministic stub-provider test invokes the handler and asserts meaningful behavior. Registration-only tests do not qualify. Stub-provider behavior is not live provider validation.
 - `e2e_validated`: a real process-level capability invocation completed against the required provider/service. Current count: zero.
 - `upstream_integrated`: the handler calls the named upstream service directly. Triage mapping and Gemini wrappers do not qualify.
 - `real_transaction_verified`: current count: zero for these 29 capabilities.
