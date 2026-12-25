@@ -67,7 +67,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "mpvs",
@@ -99,7 +100,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "neural_forge",
@@ -131,6 +133,10 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02FunctionalCapabilities.test.ts",
+        "api/n02-runtime-status.test.ts"
       ]
     },
     {
@@ -158,7 +164,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "asc",
@@ -189,6 +196,10 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02FunctionalCapabilities.test.ts",
+        "api/n02-runtime-status.test.ts"
       ]
     },
     {
@@ -220,7 +231,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "dcrs",
@@ -247,7 +259,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "bnc_v2",
@@ -274,7 +287,8 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
-      ]
+      ],
+      "test_evidence": []
     },
     {
       "id": "multimodal_cortex",
@@ -306,6 +320,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/MultimodalCortexHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -338,6 +355,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/AutonomousEmbodimentHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -370,6 +390,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/BiomolecularDesignerHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -401,6 +424,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/RealitySynthesisHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -432,6 +458,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/StrategicPlanningHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -463,6 +492,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/AdaptationModuleHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -494,6 +526,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/ScreHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -525,6 +560,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/EcasHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -556,6 +594,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/EusHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -587,6 +628,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/MlfgHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -618,6 +662,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/EmergentCognitionHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -649,6 +696,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/SkillAcquisitionHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -680,6 +730,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/UciHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -711,6 +764,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/EthicalGovernanceHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -742,6 +798,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/StrategicDefenseHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -773,6 +832,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/ExistentialSafetyHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -804,6 +866,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/ScientificReasoningHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -835,6 +900,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/EinsteinQuantumHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -862,6 +930,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/CotArhdHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -893,6 +964,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/CotDrcHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     },
     {
@@ -920,6 +994,9 @@
         "src/soul-mesh/N02AIProviderBridge.ts",
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/handlers/CotAreaHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
       ]
     }
   ]
