@@ -17,6 +17,8 @@ on:
       - 'src/soul-mesh/N02CapabilityCatalog.ts'
       - 'src/soul-mesh/N02CapabilityEvidence.test.ts'
       - 'src/soul-mesh/N02ExternalHandlerBehavior.test.ts'
+      - 'src/soul-mesh/N02CoreHandlerBehavior.test.ts'
+      - 'src/soul-mesh/N02AIProviderBridge.ts'
       - 'src/soul-mesh/handlers/N02ExternalHandlerSupport.ts'
       - 'src/soul-mesh/N02FunctionalCapabilities.test.ts'
       - 'src/soul-mesh/N02CatalogOnlyHandlers.test.ts'
@@ -49,6 +51,6 @@ jobs:
           path: artifacts/n02-capability-ledger.json
           if-no-files-found: warn
       - name: Run N02 evidence and runtime tests
-        run: npx tsx --test src/soul-mesh/N02CapabilityEvidence.test.ts src/soul-mesh/N02ExternalHandlerBehavior.test.ts src/soul-mesh/N02FunctionalCapabilities.test.ts src/soul-mesh/N02CatalogOnlyHandlers.test.ts api/n02-runtime-status.test.ts api/capabilities-readiness.test.ts
+        run: npx tsx --test src/soul-mesh/N02CapabilityEvidence.test.ts src/soul-mesh/N02ExternalHandlerBehavior.test.ts src/soul-mesh/N02CoreHandlerBehavior.test.ts src/soul-mesh/N02FunctionalCapabilities.test.ts src/soul-mesh/N02CatalogOnlyHandlers.test.ts api/n02-runtime-status.test.ts api/capabilities-readiness.test.ts
       - name: Build application
         run: npm run build
