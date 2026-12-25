@@ -46,6 +46,7 @@ const cases: Array<[string, Record<string, unknown>, string]> = [
 ];
 
 test('19 Gemini-backed N02 wrappers execute their handler logic with an explicit stub provider', async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
   process.env.NODE_ENV = 'test';
   const providerCalls: string[] = [];
   const restore = setN02ExternalProviderOverrideForTests({
@@ -74,5 +75,7 @@ test('19 Gemini-backed N02 wrappers execute their handler logic with an explicit
     assert.ok(providerCalls.length >= cases.length, 'provider stub was called by the wrappers');
   } finally {
     restore();
+    if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previousNodeEnv;
   }
 });
