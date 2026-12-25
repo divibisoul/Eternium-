@@ -57,7 +57,9 @@ for(const [p,s] of text){
   const sourceLines=s.split('\n');
   for(let i=0;i<sourceLines.length;i++){
     const line=sourceLines[i];
-    if(/\b(fake entropy|random metric|fabricated telemetry|synthetic success|mock provider response|fabricated success)\b/i.test(line)){
+    const fabricationMarker = /\b(fake entropy|random metric|fabricated telemetry|synthetic success|mock provider response|fabricated success)\b/i;
+    const explicitNegation = /\b(no|not|never|without|refus(?:e|es|ed|ing)|avoid(?:s|ed|ing)?|prevent(?:s|ed|ing)?|reject(?:s|ed|ing)|deny(?:s|ied|ing)?)\b.{0,80}\b(fake entropy|random metric|fabricated telemetry|synthetic success|mock provider response|fabricated success)\b/i;
+    if(fabricationMarker.test(line)&&!explicitNegation.test(line)){
       explicitFabricationMarkers.push({file:p,line:i+1});
     }
   }
