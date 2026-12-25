@@ -241,7 +241,7 @@ export const createN02AIProviderBridge = (): Record<string, SoulMeshCapabilityHa
 
     const transcript = await callTranscribeAudio(audioBase64, mimeType);
     const context = await n02CognitivePipeline.process(transcript, message.correlationId);
-    const response = await processUserDirective(
+    const response = await callProcessUserDirective(
       normalizeMode(payload.mode),
       [{ role: 'user', parts: [{ text: transcript }] }],
       Boolean(payload.useWebSearch),
