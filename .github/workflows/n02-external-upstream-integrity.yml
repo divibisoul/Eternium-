@@ -13,6 +13,7 @@ on:
       - ".gitmodules"
       - "docs/N02-EXTERNAL-OPEN-SOURCE-REGISTRY.json"
       - "external/upstream/**"
+      - "integrations/soul-upstream/**"
       - ".github/workflows/n02-external-upstream-integrity.yml"
 
 jobs:
@@ -25,7 +26,7 @@ jobs:
           fetch-depth: 1
           submodules: recursive
 
-      - name: Verify pinned upstreams
+      - name: Verify all pinned upstreams
         shell: bash
         run: |
           set -euo pipefail
@@ -39,8 +40,7 @@ jobs:
             esac
             test -d "$path"
             test -e "$path/.git" || test -f "$path/.git"
-          done < <(git config --file .gitmodules --get-regexp '^submodule\..*\.path
- | awk '{print $2}')
+          done < <(git config --file .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}')
           status="$(git submodule status --recursive)"
           printf '%s\n' "$status"
           if printf '%s\n' "$status" | grep -E '^[+-U]'; then
