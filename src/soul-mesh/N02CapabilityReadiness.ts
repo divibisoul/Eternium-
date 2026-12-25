@@ -10,8 +10,8 @@ export type N02AuthMode =
 export type N02ReadinessStatus = 'AVAILABLE' | 'DEGRADED' | 'UNAVAILABLE';
 
 export interface N02ProviderReadiness {
-  gemini: { configured: boolean; connection: 'NOT_PROBED' };
-  ollama: { configured: boolean; connection: 'NOT_PROBED' };
+  gemini: { configured: boolean; connection: 'NOT_PROBED' | 'CONNECTED' | 'DISCONNECTED' };
+  ollama: { configured: boolean; connection: 'NOT_PROBED' | 'CONNECTED' | 'DISCONNECTED' };
   authentication: {
     mode: N02AuthMode;
     configured: boolean;
@@ -72,10 +72,13 @@ export function evaluateN02CapabilityReadiness(
     ? providers.gemini.configured
     : true;
   const authConfigured = providers.authentication.configured;
-  const behaviorTested = evidence.behavior_test === 'DIRECT_BEHAVIOR';
+  const behaviorTested = evidence.behavior_test === 'DIRECT_BEHAVIOR'
+    || evidence.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR';
+  const providerConnectionReady = evidence.provider !== 'GEMINI'
+    || providers.gemini.connection === 'CONNECTED';
   const status: N02ReadinessStatus = !handlerRegistered
     ? 'UNAVAILABLE'
-    : providerConfigured && authConfigured && behaviorTested
+    : providerConfigured && providerConnectionReady && authConfigured && behaviorTested
       ? 'AVAILABLE'
       : 'DEGRADED';
 
@@ -83,7 +86,8 @@ export function evaluateN02CapabilityReadiness(
   if (!handlerRegistered) reasons.push('HANDLER_NOT_REGISTERED');
   if (!providerConfigured) reasons.push('PROVIDER_NOT_CONFIGURED');
   if (!authConfigured) reasons.push('MESH_AUTH_NOT_CONFIGURED');
-  if (!behaviorTested) reasons.push('NO_DIRECT_BEHAVIOR_TEST');
+  if (!behaviorTested) reasons.push('NO_BEHAVIOR_TEST');
+  if (!providerConnectionReady) reasons.push('PROVIDER_CONNECTION_NOT_VERIFIED');
   if (!evidence.e2e_validated) reasons.push('CAPABILITY_E2E_NOT_VALIDATED');
   if (!evidence.upstream_integrated && evidence.historical_bucket === 'EXTERNAL_21') {
     reasons.push('NAMED_UPSTREAM_NOT_INTEGRATED');
@@ -94,7 +98,7 @@ export function evaluateN02CapabilityReadiness(
     handlerRegistered,
     provider: evidence.provider,
     providerConfigured,
-    providerConnection: evidence.provider === 'GEMINI' ? 'NOT_PROBED' as const : 'LOCAL' as const,
+    providerConnection: evidence.provider === 'GEMINI' ? providers.gemini.connection : 'LOCAL' as const,
     authMode: providers.authentication.mode,
     authConfigured,
     capabilitySpecificAuthorization: evidence.capability_specific_authorization,
