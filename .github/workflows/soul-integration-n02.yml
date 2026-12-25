@@ -24,7 +24,24 @@ jobs:
         run: |
           set -e
           if test -f .gitmodules; then
-            git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}' | while read p; do test -e "$p"; done
+            mapfile -t paths < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+      - name: Validate N02 25-source fabric
+        run: npx --yes tsx --test src/soul-mesh/N02ExternalCapabilityFabric.test.ts
+      - name: Validate N02 external inference boundaries
+        run: npx --yes tsx --test src/soul-mesh/N02ExternalInferenceBridge.test.ts
+      - name: Typecheck
+        run: npm run lint
+ | awk '{print $2}')
+            test "${#paths[@]}" -eq 20
+            for p in "${paths[@]}"; do
+              case "$p" in
+                external/upstream/*|integrations/soul-upstream/*) ;;
+                *) echo "Unexpected submodule path: $p"; exit 1 ;;
+              esac
+            done
+            echo "Validated 20 declared submodule paths; this workflow intentionally does not initialize upstream working trees."
           fi
       - name: Install dependencies
         run: npm install --no-audit --no-fund
