@@ -21,6 +21,9 @@ test('N02 evidence manifest preserves the historical 8/21 split without calling 
   for (const item of N02_CAPABILITY_EVIDENCE) {
     assert.equal(item.handler_registered_expected, true, item.id);
     assert.equal(n02CapabilityRuntime.has(item.runtime_id), true, item.id + ' runtime handler');
+    assert.ok(Array.isArray(item.test_evidence), item.id + ' test evidence');
+    if (item.behavior_test === 'NO_DIRECT_CAPABILITY_TEST') assert.equal(item.test_evidence.length, 0, item.id);
+    if (item.behavior_test === 'DIRECT_BEHAVIOR') assert.ok(item.test_evidence.length > 0, item.id);
   }
 });
 
