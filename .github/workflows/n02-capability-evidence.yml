@@ -1,5 +1,9 @@
 name: N02 Capability Evidence
 
+concurrency:
+  group: n02-capability-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
 on:
   workflow_dispatch:
   push:
