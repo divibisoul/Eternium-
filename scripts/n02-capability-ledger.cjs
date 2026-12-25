@@ -41,9 +41,27 @@ const catalogMissingFromManifest=catalogIds.filter(id=>!manifestIds.includes(id)
 function git(args){try{return execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();}catch{return '';}}
 const refs=git(['for-each-ref','--format=%(refname)','refs/heads','refs/remotes/origin','refs/tags']).split('\n').filter(Boolean);
 const suspiciousMathRandomTelemetry=[];
-for(const [p,s] of text){if(!s.includes('Math.random'))continue;const lower=s.toLowerCase();if(/metric|cpu|memory|latency|score|status|plasticity|density|bandwidth|cognitive/.test(lower))suspiciousMathRandomTelemetry.push({file:p,reason:'Math.random appears in a file containing operational or telemetry terms'});}
-const explicitSimulationMarkers=[];
-for(const [p,s] of text){if(/simulate|fake entropy|random metric|fabricated telemetry|synthetic success/i.test(s))explicitSimulationMarkers.push({file:p});}
+for(const [p,s] of text){
+  if(p==='scripts/n02-capability-ledger.cjs'||!/[.](ts|tsx|js|jsx|mjs|cjs)$/i.test(p))continue;
+  const sourceLines=s.split('\n');
+  for(let i=0;i<sourceLines.length;i++){
+    const line=sourceLines[i];
+    if(/Math[.]random\s*\(/.test(line)&&/(metric|cpu|memory|latency|score|status|plasticity|density|bandwidth|cognitive)/i.test(line)&&!/randomUUID|Date[.]now|jitter/i.test(line)){
+      suspiciousMathRandomTelemetry.push({file:p,line:i+1,reason:'Math.random contributes directly to an operational-metric line'});
+    }
+  }
+}
+const explicitFabricationMarkers=[];
+for(const [p,s] of text){
+  if(p==='scripts/n02-capability-ledger.cjs'||!/[.](ts|tsx|js|jsx|mjs|cjs)$/i.test(p))continue;
+  const sourceLines=s.split('\n');
+  for(let i=0;i<sourceLines.length;i++){
+    const line=sourceLines[i];
+    if(/\b(fake entropy|random metric|fabricated telemetry|synthetic success|mock provider response|fabricated success)\b/i.test(line)){
+      explicitFabricationMarkers.push({file:p,line:i+1});
+    }
+  }
+}
 const meshHandlerGaps=meshIds.filter(id=>!handlerIds.includes(id)&&!specialExecutable.includes(id)&&id!=='ai.generate.ollama');
 const counts=catalog.reduce((a,item)=>(a[item.state]=(a[item.state]||0)+1,a),{});
 const providerCounts=evidence.capabilities.reduce((a,item)=>(a[item.provider]=(a[item.provider]||0)+1,a),{});
@@ -64,7 +82,9 @@ if(e2eValidatedCount!==evidence.current_counts.live_provider_e2e_validated)gateF
 if(upstreamIntegratedCount!==evidence.current_counts.upstream_integrated)gateFailures.push('UPSTREAM_INTEGRATION_COUNT_MISMATCH');
 if(providerCounts.GEMINI!==evidence.current_counts.gemini_dependent||localProviderCount!==evidence.current_counts.local)gateFailures.push('PROVIDER_COUNT_MISMATCH');
 if(catalog.some(x=>!x.handlerRegistered))gateFailures.push('CAPABILITY_HANDLER_MISSING');
-const summary={generatedAt:new Date().toISOString(),branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),totalFilesScanned:textFiles.length,historicalCounts:evidence.historical_counts,counts,providerCounts,catalogCapabilities:catalog,catalogReconciliation:{catalogCount:catalogIds.length,manifestCount:manifestIds.length,manifestMissingFromCatalog,catalogMissingFromManifest},mesh:{declared:meshIds,handlerKeys:handlerIds,declaredWithoutDirectHandler:meshHandlerGaps,runtimeRegistrationPresent},git:{refsFound:refs.length},suspiciousMathRandomTelemetry,explicitSimulationMarkers,gateFailures};
+if(suspiciousMathRandomTelemetry.length>0)gateFailures.push('SUSPICIOUS_RANDOM_TELEMETRY');
+if(explicitFabricationMarkers.length>0)gateFailures.push('EXPLICIT_FABRICATION_MARKERS');
+const summary={generatedAt:new Date().toISOString(),branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),totalFilesScanned:textFiles.length,historicalCounts:evidence.historical_counts,counts,providerCounts,catalogCapabilities:catalog,catalogReconciliation:{catalogCount:catalogIds.length,manifestCount:manifestIds.length,manifestMissingFromCatalog,catalogMissingFromManifest},mesh:{declared:meshIds,handlerKeys:handlerIds,declaredWithoutDirectHandler:meshHandlerGaps,runtimeRegistrationPresent},git:{refsFound:refs.length},suspiciousMathRandomTelemetry,explicitFabricationMarkers,gateFailures};
 fs.mkdirSync('artifacts',{recursive:true});
 fs.writeFileSync('artifacts/n02-capability-ledger.json',JSON.stringify(summary,null,2));
 console.log(JSON.stringify({totalFilesScanned:summary.totalFilesScanned,catalogCount:catalog.length,handlerRegistered:handlerRegisteredCount,behaviorTested:behaviorTestedCount,registrationAndAgentBoundaryTested:registrationBoundaryCount,e2eValidated:e2eValidatedCount,upstreamIntegrated:upstreamIntegratedCount,providerCounts,catalogMismatch:manifestMissingFromCatalog.length+catalogMissingFromManifest.length,meshDeclaredWithoutDirectHandler:meshHandlerGaps.length,gateFailures,suspiciousMathRandomTelemetry:suspiciousMathRandomTelemetry.length,explicitSimulationMarkers:explicitSimulationMarkers.length},null,2));
