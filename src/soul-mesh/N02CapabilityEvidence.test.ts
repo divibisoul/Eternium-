@@ -15,11 +15,12 @@ test('N02 evidence manifest preserves the historical 8/21 split without calling 
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.historical_bucket === 'EXTERNAL_21').length, 21);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.provider === 'GEMINI').length, 24);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.provider !== 'GEMINI').length, 5);
-  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'DIRECT_BEHAVIOR').length, 2);
-  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR').length, 19);
-  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => ['DIRECT_BEHAVIOR', 'STUBBED_PROVIDER_BEHAVIOR'].includes(x.behavior_test)).length, 21);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'DIRECT_BEHAVIOR').length, 5);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR').length, 24);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => ['DIRECT_BEHAVIOR', 'STUBBED_PROVIDER_BEHAVIOR'].includes(x.behavior_test)).length, 29);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.e2e_validated).length, 0);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.upstream_integrated).length, 0);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.registration_and_agent_boundary_tested === true).length, 2);
 
   for (const item of N02_CAPABILITY_EVIDENCE) {
     assert.equal(item.handler_registered_expected, true, item.id);
@@ -27,6 +28,7 @@ test('N02 evidence manifest preserves the historical 8/21 split without calling 
     assert.ok(Array.isArray(item.test_evidence), item.id + ' test evidence');
     if (item.behavior_test === 'NO_DIRECT_CAPABILITY_TEST') assert.equal(item.test_evidence.length, 0, item.id);
     if (item.behavior_test === 'DIRECT_BEHAVIOR' || item.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR') assert.ok(item.test_evidence.length > 0, item.id);
+    if (item.registration_and_agent_boundary_tested) assert.ok(item.registration_test_evidence?.length > 0, item.id);
   }
 });
 
@@ -86,10 +88,12 @@ test('N02 catalog labels registered handlers separately from validated capabilit
   const catalog = getN02CapabilityCatalog();
   const wrapper = catalog.find(item => item.id === 'autonomous_embodiment');
   const local = catalog.find(item => item.id === 'cot_arhd');
+  const localCore = catalog.find(item => item.id === 'cognitive.csae');
   assert.equal(wrapper?.execution, 'handler_registered');
   assert.equal(wrapper?.executionEvidence, 'HANDLER_REGISTERED');
   assert.equal(wrapper?.validation, 'BEHAVIOR_TESTED');
   assert.equal(wrapper?.readiness.e2eValidated, false);
   assert.equal(local?.execution, 'handler_registered');
   assert.equal(local?.validation, 'BEHAVIOR_TESTED');
+  assert.equal(localCore?.validation, 'BEHAVIOR_TESTED');
 });
