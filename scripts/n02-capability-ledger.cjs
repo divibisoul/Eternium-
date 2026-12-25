@@ -72,7 +72,7 @@ const handlerRegisteredCount=catalog.filter(x=>x.handlerRegistered).length;
 const behaviorTestedCount=catalog.filter(x=>['DIRECT_BEHAVIOR','STUBBED_PROVIDER_BEHAVIOR'].includes(x.behavior_test)).length;
 const directBehaviorTestedCount=catalog.filter(x=>x.behavior_test==='DIRECT_BEHAVIOR').length;
 const stubbedProviderBehaviorTestedCount=catalog.filter(x=>x.behavior_test==='STUBBED_PROVIDER_BEHAVIOR').length;
-const registrationBoundaryCount=evidence.capabilities.filter(x=>x.behavior_test==='REGISTRATION_AND_AGENT_BOUNDARY').length;
+const registrationBoundaryCount=evidence.capabilities.filter(x=>x.registration_and_agent_boundary_tested===true).length;
 const e2eValidatedCount=catalog.filter(x=>x.e2eValidated).length;
 const upstreamIntegratedCount=catalog.filter(x=>x.upstream_integrated).length;
 const localProviderCount=Object.entries(providerCounts).filter(([provider])=>provider!=='GEMINI').reduce((sum,[,count])=>sum+count,0);
@@ -82,6 +82,7 @@ if(manifestMissingFromCatalog.length||catalogMissingFromManifest.length)gateFail
 if(!runtimeRegistrationPresent)gateFailures.push('RUNTIME_REGISTRATION_LOOP_NOT_FOUND');
 if(handlerRegisteredCount!==evidence.current_counts.handler_registered_expected)gateFailures.push('HANDLER_REGISTRATION_COUNT_MISMATCH');
 if(directBehaviorTestedCount!==evidence.current_counts.direct_behavior_tested)gateFailures.push('DIRECT_BEHAVIOR_TEST_COUNT_MISMATCH');
+if(behaviorTestedCount!==evidence.current_counts.behavior_tested_total)gateFailures.push('TOTAL_BEHAVIOR_TEST_COUNT_MISMATCH');
 if(stubbedProviderBehaviorTestedCount!==evidence.current_counts.stubbed_provider_behavior_tested)gateFailures.push('STUBBED_PROVIDER_BEHAVIOR_TEST_COUNT_MISMATCH');
 if(registrationBoundaryCount!==evidence.current_counts.registration_and_agent_boundary_tested)gateFailures.push('REGISTRATION_BOUNDARY_TEST_COUNT_MISMATCH');
 if(e2eValidatedCount!==evidence.current_counts.live_provider_e2e_validated)gateFailures.push('E2E_VALIDATION_COUNT_MISMATCH');
