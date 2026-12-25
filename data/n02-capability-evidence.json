@@ -15,9 +15,9 @@
     "handler_registered_expected": 29,
     "gemini_dependent": 24,
     "local": 5,
-    "direct_behavior_tested": 2,
-    "stubbed_provider_behavior_tested": 19,
-    "behavior_tested_total": 21,
+    "direct_behavior_tested": 5,
+    "stubbed_provider_behavior_tested": 24,
+    "behavior_tested_total": 29,
     "registration_and_agent_boundary_tested": 2,
     "live_provider_e2e_validated": 0,
     "upstream_integrated": 0
@@ -52,7 +52,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "NO_DIRECT_CAPABILITY_TEST",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -70,7 +70,9 @@
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
       ],
-      "test_evidence": []
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
     },
     {
       "id": "mpvs",
@@ -85,7 +87,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "NO_DIRECT_CAPABILITY_TEST",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -103,7 +105,9 @@
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
       ],
-      "test_evidence": []
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
     },
     {
       "id": "neural_forge",
@@ -118,7 +122,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_AND_AGENT_BOUNDARY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -137,6 +141,10 @@
         "src/soul-mesh/N02AIProviderBridge.ts"
       ],
       "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ],
+      "registration_and_agent_boundary_tested": true,
+      "registration_test_evidence": [
         "src/soul-mesh/N02FunctionalCapabilities.test.ts",
         "api/n02-runtime-status.test.ts"
       ]
@@ -182,7 +190,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "REGISTRATION_AND_AGENT_BOUNDARY",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -200,6 +208,10 @@
         "src/soul-mesh/N02AIProviderBridge.ts"
       ],
       "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ],
+      "registration_and_agent_boundary_tested": true,
+      "registration_test_evidence": [
         "src/soul-mesh/N02FunctionalCapabilities.test.ts",
         "api/n02-runtime-status.test.ts"
       ]
@@ -217,7 +229,7 @@
         "API_KEY"
       ],
       "provider_connection": "NOT_PROBED",
-      "behavior_test": "NO_DIRECT_CAPABILITY_TEST",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
       "e2e_validated": false,
       "real_transaction_verified": false,
       "upstream_integrated": false,
@@ -234,7 +246,9 @@
         "src/soul-mesh/N02CapabilityRuntime.ts",
         "src/soul-mesh/N02AIProviderBridge.ts"
       ],
-      "test_evidence": []
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
     },
     {
       "id": "dcrs",
