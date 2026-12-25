@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createN02AIProviderBridge } from './N02AIProviderBridge.ts';
 import { CotArhdHandler } from './handlers/CotArhdHandler.ts';
 import { CotAreaHandler } from './handlers/CotAreaHandler.ts';
+import { getN02CapabilityCatalog } from './N02CapabilityCatalog.ts';
 
 const CATALOG_ONLY = [
   'multimodal_cortex','autonomous_embodiment','biomolecular_designer','reality_synthesis','strategic_planning',
@@ -11,10 +12,18 @@ const CATALOG_ONLY = [
   'cot_arhd','cot_drc','cot_area',
 ] as const;
 
-test('all 21 catalog-only capabilities expose real bridge handlers', () => {
+test('all 21 historical catalog-only capabilities expose registered bridge handlers, not validation', () => {
   const bridge = createN02AIProviderBridge();
+  const catalog = getN02CapabilityCatalog();
   for (const id of CATALOG_ONLY) {
     assert.equal(typeof bridge[id], 'function', id + ' must have a handler');
+    const entry = catalog.find(capability => capability.id === id);
+    assert.ok(entry, id + ' must remain in the runtime catalog');
+    assert.equal(entry?.execution, 'HANDLER_REGISTERED', id + ' handler is registered');
+    assert.equal(entry?.providerConfiguration, 'NOT_VERIFIED', id + ' provider configuration is not proven');
+    assert.equal(entry?.testEvidence, 'NOT_LINKED', id + ' behavior evidence is not linked');
+    assert.equal(entry?.liveE2EValidation, 'PENDING', id + ' live E2E remains pending');
+    assert.equal(entry?.validated, false, id + ' must not be marked validated');
   }
 });
 

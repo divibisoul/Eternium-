@@ -102,3 +102,17 @@ A etapa seguinte é transformar os handlers em capacidades interoperáveis entre
 - N02 → SARA para governança/proveniência/evolução.
 
 Essa fase deve preservar o owner nativo de cada capability.
+
+
+## RO-CICLO-05 reauditoria de execução — 2026-12-25
+
+A expressão histórica “21 sem executor” não descreve mais o HEAD atual: as 21 entradas preservadas agora têm funções de bridge registradas em N02AIProviderBridge e são registradas pelo runtime. Isso prova presença de handler, não prova que todas executam corretamente, que o provider esteja configurado, que o resultado seja validado ou que exista transação E2E real.
+
+Evidência atual:
+- 21 funções de bridge existem para os IDs históricos listados em CATALOG_ONLY.
+- O teste N02CatalogOnlyHandlers verifica presença de função para os 21; comportamento funcional determinístico é exercitado para ARHD e AREA.
+- A maioria dos handlers externos delega a createExternalProvider/Gemini; configuração e chamada real ao provider não são provadas pelo teste de presença.
+- A matriz de 45 capabilities do SoulMesh é distinta do catálogo legado de 29 entradas; os dois inventários não podem ser somados nem tratados como a mesma lista.
+- N02CapabilityCatalog antes convertia n02CapabilityRuntime.has() diretamente em execution='executable'. Isso confundia handler registrado com execução/teste/validação. A correção passa a expor HANDLER_REGISTERED, providerConfiguration NOT_VERIFIED, testEvidence NOT_LINKED e liveE2EValidation PENDING.
+
+As 21 entradas permanecem preservadas. Não serão removidas nem anunciadas como prontas por existir uma função. Estado final por capability exige handler, provider/configuração, autorização, teste comportamental, transação real e validação em commits/evidências identificados.
