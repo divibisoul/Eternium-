@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getN02CapabilityCatalog, canN02Handle } from './N02CapabilityCatalog.ts';
 import { n02CapabilityRuntime, n02AgentRegistry } from './N02CapabilityRuntime.ts';
 
-test('NeuralForge and ASC are declared and executable through the canonical runtime', () => {
+test('NeuralForge and ASC have handlers registered in the canonical runtime', () => {
   assert.equal(canN02Handle('neural_forge'), true);
   assert.equal(canN02Handle('asc'), true);
   assert.equal(n02CapabilityRuntime.has('neural_forge'), true);
@@ -50,7 +50,7 @@ test('NeuralForge and ASC use dedicated agent boundaries', () => {
 
 import { N02_EXTERNAL_AGENT_BY_CAPABILITY } from './N02CapabilityRuntime.ts';
 
-test('Every external N02 capability has a dedicated functional agent boundary', () => {
+test('Every external N02 capability has a dedicated agent ownership boundary', () => {
   for (const [capability, agentId] of Object.entries(N02_EXTERNAL_AGENT_BY_CAPABILITY)) {
     const agent = n02AgentRegistry.list().find(item => item.id === agentId);
     assert.ok(agent, 'missing agent for ' + capability);
