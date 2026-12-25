@@ -1,10 +1,13 @@
 name: SOUL Integration CI - N02
+
 on:
   push:
     branches: [main, feat/n02-soul25-integration-20261003]
   pull_request:
+
 permissions:
   contents: read
+
 jobs:
   contract:
     runs-on: ubuntu-latest
@@ -19,29 +22,20 @@ jobs:
           node-version: 22
       - name: Validate identity
         run: test -s SOUL_ECOSYSTEM.md
-      - name: Validate submodule paths
+      - name: Validate submodule declarations
         shell: bash
         run: |
-          set -e
+          set -euo pipefail
           if test -f .gitmodules; then
-            mapfile -t paths < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path
-      - name: Install dependencies
-        run: npm install --no-audit --no-fund
-      - name: Validate N02 25-source fabric
-        run: npx --yes tsx --test src/soul-mesh/N02ExternalCapabilityFabric.test.ts
-      - name: Validate N02 external inference boundaries
-        run: npx --yes tsx --test src/soul-mesh/N02ExternalInferenceBridge.test.ts
-      - name: Typecheck
-        run: npm run lint
- | awk '{print $2}')
-            test "${#paths[@]}" -eq 20
-            for p in "${paths[@]}"; do
-              case "$p" in
+            count="$(git config -f .gitmodules --name-only --get-regexp '^submodule\..*\.path$' | wc -l | tr -d ' ')"
+            test "$count" -eq 20
+            while IFS= read -r path; do
+              case "$path" in
                 external/upstream/*|integrations/soul-upstream/*) ;;
-                *) echo "Unexpected submodule path: $p"; exit 1 ;;
+                *) echo "Unexpected submodule path: $path"; exit 1 ;;
               esac
-            done
-            echo "Validated 20 declared submodule paths; this workflow intentionally does not initialize upstream working trees."
+            done < <(git config -f .gitmodules --get-regexp '^submodule\..*\.path$' | awk '{print $2}')
+            echo "Validated 20 declared submodule paths; upstream working trees are verified by the dedicated integrity workflow."
           fi
       - name: Install dependencies
         run: npm install --no-audit --no-fund
@@ -49,5 +43,5 @@ jobs:
         run: npx --yes tsx --test src/soul-mesh/N02ExternalCapabilityFabric.test.ts
       - name: Validate N02 external inference boundaries
         run: npx --yes tsx --test src/soul-mesh/N02ExternalInferenceBridge.test.ts
-      - name: Typecheck
+      - name: Typecheck application sources (upstream repositories excluded by tsconfig)
         run: npm run lint
