@@ -12,14 +12,14 @@ The historical UI catalog contains 29 capability records: 8 core routes and 21 e
 | Handler registrations mapped | 29 |
 | Gemini-dependent handlers | 24 |
 | Local handlers | 5 |
-| Direct local behavior tests | 2 |
-| Stubbed-provider behavior tests (19 Gemini wrappers) | 19 |
-| Total behavior-tested handlers | 21 |
-| Registration/agent-boundary tests (core routes) | 2 |
+| Direct local behavior tests (2 external + 3 core cognitive pipeline) | 5 |
+| Stubbed-provider behavior tests (19 external + 5 core Gemini routes) | 24 |
+| Total behavior-tested handlers | 29 |
+| Additional registration/agent-boundary tests (NeuralForge and ASC) | 2 |
 | Capability-specific live E2E validations | 0 |
 | Named upstream integrations proven | 0 |
 
-The 21 handler files are wrappers over the shared Gemini service (19) or local deterministic logic (2). The named upstream projects in `docs/N02-OSS-TRIAGE-ROUTING.json` are provenance/triage references; the 21 handler files do not call those upstream services directly. The two direct local behavior tests cover COT-ARHD and COT-AREA. The 19 Gemini-backed external wrappers now have deterministic stub-provider behavior tests; these exercise handler parsing and output assembly without contacting Gemini. NeuralForge and ASC have registration/agent-boundary tests, not direct handler behavior or live provider tests.
+The 21 handler files are wrappers over the shared Gemini service (19) or local deterministic logic (2). The named upstream projects in `docs/N02-OSS-TRIAGE-ROUTING.json` are provenance/triage references; the 21 handler files do not call those upstream services directly. The five direct local behavior tests cover COT-ARHD, COT-AREA, BNCv2, CSAE and DCRS. All 24 Gemini-dependent handlers (19 external wrappers + 5 core routes) now have deterministic stub-provider behavior tests; these exercise handler parsing and output assembly without contacting Gemini. NeuralForge and ASC also retain their registration/agent-boundary tests as additional evidence.
 
 ## Status semantics
 
