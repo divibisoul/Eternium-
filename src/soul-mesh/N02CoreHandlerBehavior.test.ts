@@ -13,6 +13,7 @@ function message(capability: string, payload: Record<string, unknown>, correlati
 }
 
 test('5 Gemini-backed N02 core routes execute with a deterministic provider stub', async () => {
+  const previousNodeEnv = process.env.NODE_ENV;
   process.env.NODE_ENV = 'test';
   const providerCalls: Array<{ kind: string; correlationId?: string }> = [];
   const restore = setN02GeminiProviderOverrideForTests({
@@ -40,7 +41,7 @@ test('5 Gemini-backed N02 core routes execute with a deterministic provider stub
       const correlationId = 'core-stub-' + capability;
       const handler = bridge[capability];
       assert.equal(typeof handler, 'function', capability + ' handler registered');
-      const result = await handler(message(capability, payload, correlationId));
+      const result = await handler(message(capability, payload, correlationId)) as any;
       assert.equal(result.nucleus, 'N02', capability + ' nucleus');
       assert.equal(result.capability, capability, capability + ' capability');
       assert.equal(result.correlationId, correlationId, capability + ' correlation');
@@ -52,6 +53,8 @@ test('5 Gemini-backed N02 core routes execute with a deterministic provider stub
     assert.equal(providerCalls.filter(call => call.kind === 'generate').length, 5);
   } finally {
     restore();
+    if (previousNodeEnv === undefined) delete process.env.NODE_ENV;
+    else process.env.NODE_ENV = previousNodeEnv;
   }
 });
 
@@ -67,7 +70,7 @@ test('3 local N02 cognitive routes execute the real local pipeline', async () =>
     const correlationId = 'core-local-' + capability;
     const handler = bridge[capability];
     assert.equal(typeof handler, 'function', capability + ' handler registered');
-    const result = await handler(message(capability, { text }, correlationId));
+    const result = await handler(message(capability, { text }, correlationId)) as any;
     assert.ok(result && typeof result === 'object', capability + ' result object');
     assert.ok(Object.keys(result).length > 0, capability + ' non-empty local result');
     if (capability === 'neural.bnc_v2') {
