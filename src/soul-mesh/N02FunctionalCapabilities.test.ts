@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { getN02CapabilityCatalog, canN02Handle } from './N02CapabilityCatalog.ts';
 import { n02CapabilityRuntime, n02AgentRegistry } from './N02CapabilityRuntime.ts';
 
-test('NeuralForge and ASC are declared and executable through the canonical runtime', () => {
+test('NeuralForge and ASC are declared and handler-registered through the canonical runtime', () => {
   assert.equal(canN02Handle('neural_forge'), true);
   assert.equal(canN02Handle('asc'), true);
   assert.equal(n02CapabilityRuntime.has('neural_forge'), true);
@@ -14,8 +14,14 @@ test('N02 capability catalog does not confuse declaration with execution', () =>
   const catalog = getN02CapabilityCatalog();
   const neuralForge = catalog.find(c => c.id === 'neural_forge');
   const asc = catalog.find(c => c.id === 'asc');
-  assert.equal(neuralForge?.execution, 'executable');
-  assert.equal(asc?.execution, 'executable');
+  assert.equal(neuralForge?.execution, 'handler_registered');
+  assert.equal(asc?.execution, 'handler_registered');
+  assert.equal(neuralForge?.executionEvidence, 'HANDLER_REGISTERED');
+  assert.equal(asc?.executionEvidence, 'HANDLER_REGISTERED');
+  assert.equal(neuralForge?.validation, 'UNVERIFIED');
+  assert.equal(asc?.validation, 'UNVERIFIED');
+  assert.equal(neuralForge?.readiness.e2eValidated, false);
+  assert.equal(asc?.readiness.e2eValidated, false);
 });
 
 test('NeuralForge and ASC use dedicated agent boundaries', () => {
