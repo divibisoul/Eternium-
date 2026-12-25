@@ -18,8 +18,8 @@ test('N02 capability catalog does not confuse declaration with execution', () =>
   assert.equal(asc?.execution, 'handler_registered');
   assert.equal(neuralForge?.executionEvidence, 'HANDLER_REGISTERED');
   assert.equal(asc?.executionEvidence, 'HANDLER_REGISTERED');
-  assert.equal(neuralForge?.validation, 'UNVERIFIED');
-  assert.equal(asc?.validation, 'UNVERIFIED');
+  assert.equal(neuralForge?.validation, 'BEHAVIOR_TESTED');
+  assert.equal(asc?.validation, 'BEHAVIOR_TESTED');
   assert.equal(neuralForge?.readiness.e2eValidated, false);
   assert.equal(asc?.readiness.e2eValidated, false);
 });
