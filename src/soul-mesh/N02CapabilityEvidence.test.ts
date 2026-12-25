@@ -16,6 +16,8 @@ test('N02 evidence manifest preserves the historical 8/21 split without calling 
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.provider === 'GEMINI').length, 24);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.provider !== 'GEMINI').length, 5);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'DIRECT_BEHAVIOR').length, 2);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR').length, 19);
+  assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => ['DIRECT_BEHAVIOR', 'STUBBED_PROVIDER_BEHAVIOR'].includes(x.behavior_test)).length, 21);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.e2e_validated).length, 0);
   assert.equal(N02_CAPABILITY_EVIDENCE.filter(x => x.upstream_integrated).length, 0);
 
@@ -24,7 +26,7 @@ test('N02 evidence manifest preserves the historical 8/21 split without calling 
     assert.equal(n02CapabilityRuntime.has(item.runtime_id), true, item.id + ' runtime handler');
     assert.ok(Array.isArray(item.test_evidence), item.id + ' test evidence');
     if (item.behavior_test === 'NO_DIRECT_CAPABILITY_TEST') assert.equal(item.test_evidence.length, 0, item.id);
-    if (item.behavior_test === 'DIRECT_BEHAVIOR') assert.ok(item.test_evidence.length > 0, item.id);
+    if (item.behavior_test === 'DIRECT_BEHAVIOR' || item.behavior_test === 'STUBBED_PROVIDER_BEHAVIOR') assert.ok(item.test_evidence.length > 0, item.id);
   }
 });
 
@@ -74,7 +76,8 @@ test('N02 readiness does not equate a Gemini wrapper with a validated capability
   assert.equal(geminiWrapper.status, 'DEGRADED');
   assert.equal(geminiWrapper.providerConfigured, true);
   assert.equal(geminiWrapper.providerConnection, 'NOT_PROBED');
-  assert.equal(geminiWrapper.behaviorTested, false);
+  assert.equal(geminiWrapper.behaviorTested, true);
+  assert.ok(geminiWrapper.reasons.includes('PROVIDER_CONNECTION_NOT_VERIFIED'));
   assert.equal(geminiWrapper.e2eValidated, false);
   assert.equal(missingHandler.status, 'UNAVAILABLE');
 });
@@ -85,7 +88,7 @@ test('N02 catalog labels registered handlers separately from validated capabilit
   const local = catalog.find(item => item.id === 'cot_arhd');
   assert.equal(wrapper?.execution, 'handler_registered');
   assert.equal(wrapper?.executionEvidence, 'HANDLER_REGISTERED');
-  assert.equal(wrapper?.validation, 'UNVERIFIED');
+  assert.equal(wrapper?.validation, 'BEHAVIOR_TESTED');
   assert.equal(wrapper?.readiness.e2eValidated, false);
   assert.equal(local?.execution, 'handler_registered');
   assert.equal(local?.validation, 'BEHAVIOR_TESTED');
