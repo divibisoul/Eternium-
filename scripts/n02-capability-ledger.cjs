@@ -30,9 +30,9 @@ const catalog=evidence.capabilities.map(record=>{
   const declared=meshIds.includes(runtimeId);
   const handler=handlerIds.includes(runtimeId);
   const handlerRegistered=declared&&handler&&runtimeRegistrationPresent;
-  const behaviorTested=record.behavior_test==='DIRECT_BEHAVIOR';
+  const behaviorTested=['DIRECT_BEHAVIOR','STUBBED_PROVIDER_BEHAVIOR'].includes(record.behavior_test);
   const e2eValidated=record.e2e_validated===true;
-  const state=!handlerRegistered?'NO_HANDLER':e2eValidated?'E2E_VALIDATED':behaviorTested?'BEHAVIOR_TESTED':'HANDLER_REGISTERED_UNVERIFIED';
+  const state=!handlerRegistered?'NO_HANDLER':e2eValidated?'E2E_VALIDATED':record.behavior_test==='DIRECT_BEHAVIOR'?'DIRECT_BEHAVIOR_TESTED':record.behavior_test==='STUBBED_PROVIDER_BEHAVIOR'?'STUBBED_PROVIDER_BEHAVIOR_TESTED':'HANDLER_REGISTERED_UNVERIFIED';
   const mentions=sourceMentions(record.id);
   return {...record,declared,handlerKeyPresent:handler,handlerRegistered,runtimeRegistrationPresent,behaviorTested,e2eValidated,state,providerConfiguration:'RUNTIME_ENV_NOT_INSPECTED',providerConnection:'NOT_PROBED',authMode:'RUNTIME_ENV_NOT_INSPECTED',mentionCount:mentions.length,files:mentions};
 });
@@ -66,7 +66,9 @@ const meshHandlerGaps=meshIds.filter(id=>!handlerIds.includes(id)&&!specialExecu
 const counts=catalog.reduce((a,item)=>(a[item.state]=(a[item.state]||0)+1,a),{});
 const providerCounts=evidence.capabilities.reduce((a,item)=>(a[item.provider]=(a[item.provider]||0)+1,a),{});
 const handlerRegisteredCount=catalog.filter(x=>x.handlerRegistered).length;
-const behaviorTestedCount=catalog.filter(x=>x.behaviorTested).length;
+const behaviorTestedCount=catalog.filter(x=>['DIRECT_BEHAVIOR','STUBBED_PROVIDER_BEHAVIOR'].includes(x.behavior_test)).length;
+const directBehaviorTestedCount=catalog.filter(x=>x.behavior_test==='DIRECT_BEHAVIOR').length;
+const stubbedProviderBehaviorTestedCount=catalog.filter(x=>x.behavior_test==='STUBBED_PROVIDER_BEHAVIOR').length;
 const registrationBoundaryCount=evidence.capabilities.filter(x=>x.behavior_test==='REGISTRATION_AND_AGENT_BOUNDARY').length;
 const e2eValidatedCount=catalog.filter(x=>x.e2eValidated).length;
 const upstreamIntegratedCount=catalog.filter(x=>x.upstream_integrated).length;
@@ -76,7 +78,8 @@ if(catalogIds.length!==evidence.historical_counts.total)gateFailures.push('UI_CA
 if(manifestMissingFromCatalog.length||catalogMissingFromManifest.length)gateFailures.push('MANIFEST_CATALOG_ID_MISMATCH');
 if(!runtimeRegistrationPresent)gateFailures.push('RUNTIME_REGISTRATION_LOOP_NOT_FOUND');
 if(handlerRegisteredCount!==evidence.current_counts.handler_registered_expected)gateFailures.push('HANDLER_REGISTRATION_COUNT_MISMATCH');
-if(behaviorTestedCount!==evidence.current_counts.direct_behavior_tested)gateFailures.push('DIRECT_BEHAVIOR_TEST_COUNT_MISMATCH');
+if(directBehaviorTestedCount!==evidence.current_counts.direct_behavior_tested)gateFailures.push('DIRECT_BEHAVIOR_TEST_COUNT_MISMATCH');
+if(stubbedProviderBehaviorTestedCount!==evidence.current_counts.stubbed_provider_behavior_tested)gateFailures.push('STUBBED_PROVIDER_BEHAVIOR_TEST_COUNT_MISMATCH');
 if(registrationBoundaryCount!==evidence.current_counts.registration_and_agent_boundary_tested)gateFailures.push('REGISTRATION_BOUNDARY_TEST_COUNT_MISMATCH');
 if(e2eValidatedCount!==evidence.current_counts.live_provider_e2e_validated)gateFailures.push('E2E_VALIDATION_COUNT_MISMATCH');
 if(upstreamIntegratedCount!==evidence.current_counts.upstream_integrated)gateFailures.push('UPSTREAM_INTEGRATION_COUNT_MISMATCH');
@@ -87,5 +90,5 @@ if(explicitFabricationMarkers.length>0)gateFailures.push('EXPLICIT_FABRICATION_M
 const summary={generatedAt:new Date().toISOString(),branch:git(['branch','--show-current']),head:git(['rev-parse','HEAD']),totalFilesScanned:textFiles.length,historicalCounts:evidence.historical_counts,counts,providerCounts,catalogCapabilities:catalog,catalogReconciliation:{catalogCount:catalogIds.length,manifestCount:manifestIds.length,manifestMissingFromCatalog,catalogMissingFromManifest},mesh:{declared:meshIds,handlerKeys:handlerIds,declaredWithoutDirectHandler:meshHandlerGaps,runtimeRegistrationPresent},git:{refsFound:refs.length},suspiciousMathRandomTelemetry,explicitFabricationMarkers,gateFailures};
 fs.mkdirSync('artifacts',{recursive:true});
 fs.writeFileSync('artifacts/n02-capability-ledger.json',JSON.stringify(summary,null,2));
-console.log(JSON.stringify({totalFilesScanned:summary.totalFilesScanned,catalogCount:catalog.length,handlerRegistered:handlerRegisteredCount,behaviorTested:behaviorTestedCount,registrationAndAgentBoundaryTested:registrationBoundaryCount,e2eValidated:e2eValidatedCount,upstreamIntegrated:upstreamIntegratedCount,providerCounts,catalogMismatch:manifestMissingFromCatalog.length+catalogMissingFromManifest.length,meshDeclaredWithoutDirectHandler:meshHandlerGaps.length,gateFailures,suspiciousMathRandomTelemetry:suspiciousMathRandomTelemetry.length,explicitFabricationMarkers:explicitFabricationMarkers.length},null,2));
+console.log(JSON.stringify({totalFilesScanned:summary.totalFilesScanned,catalogCount:catalog.length,handlerRegistered:handlerRegisteredCount,behaviorTested:behaviorTestedCount,directBehaviorTested:directBehaviorTestedCount,stubbedProviderBehaviorTested:stubbedProviderBehaviorTestedCount,registrationAndAgentBoundaryTested:registrationBoundaryCount,e2eValidated:e2eValidatedCount,upstreamIntegrated:upstreamIntegratedCount,providerCounts,catalogMismatch:manifestMissingFromCatalog.length+catalogMissingFromManifest.length,meshDeclaredWithoutDirectHandler:meshHandlerGaps.length,gateFailures,suspiciousMathRandomTelemetry:suspiciousMathRandomTelemetry.length,explicitFabricationMarkers:explicitFabricationMarkers.length},null,2));
 if(gateFailures.length>0)process.exitCode=1;
