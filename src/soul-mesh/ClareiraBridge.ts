@@ -3,12 +3,19 @@ import { requestPeerTool } from '../../api/soul-mesh/peer-client';
 
 let ingested=0, forwarded=0, failed=0, dropped=0, processed=0, inFlight=0, lastLatency=0, startedAt=Date.now();
 const samples:number[]=[];
+
+/** A successful HTTP ingress response is not proof of downstream processing. */
+export function isClareiraProcessingConfirmed(value:unknown):boolean{
+  return !!value && typeof value==='object' && !Array.isArray(value)
+    && (value as Record<string,unknown>).processed === true;
+}
+
 export function ingestClareiraPacket(packet:ClareiraPacket):boolean{ if(!isClareiraPacket(packet))throw new Error('INVALID_CLAREIRA_PACKET'); ingested++; inFlight++; return true; }
 export async function forwardClareiraToN01(packet:ClareiraPacket):Promise<unknown>{
   ingestClareiraPacket(packet);
   try{
     const response=await requestPeerTool('N01','clareira.ingest',{packet},15000);
-    forwarded++; processed++; inFlight=Math.max(0,inFlight-1); lastLatency=Math.max(0,Date.now()-packet.timestamp);
+    forwarded++; if(isClareiraProcessingConfirmed(response.payload))processed++; inFlight=Math.max(0,inFlight-1); lastLatency=Math.max(0,Date.now()-packet.timestamp);
     samples.push(lastLatency); if(samples.length>128)samples.shift();
     return response.payload;
   }catch(error){failed++;inFlight=Math.max(0,inFlight-1);throw error;}
