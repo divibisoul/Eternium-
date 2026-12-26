@@ -54,6 +54,8 @@ jobs:
           node --experimental-transform-types --loader ./scripts/n02-ts-extension-loader.mjs src/soul-mesh/N02PeerConnectivity.test.ts
       - name: N02 restored boundary regressions
         run: node --experimental-transform-types --loader ./scripts/n02-ts-extension-loader.mjs api/n02-reintegration.test.ts
+      - name: N02 Clareira acceptance versus processing semantics
+        run: node --experimental-transform-types --loader ./scripts/n02-ts-extension-loader.mjs src/soul-mesh/ClareiraBridge.test.ts
       - name: N02 legacy Mesh adapter regressions
         run: node --experimental-transform-types --loader ./scripts/n02-ts-extension-loader.mjs lib/soul-mesh/endpoint.test.ts
       - name: N02 Mesh resilience regressions
