@@ -22,17 +22,19 @@ test('capability endpoint reports handler, provider, auth, test and E2E evidence
     handler({ method: 'GET' } as any, res);
 
     assert.equal(code, 200);
-
-    // This endpoint is the 45-entry Mesh capability projection, not the
-    // separate 29-entry historical UI catalog. Check the shared aliases.
-    const autonomous = body.capabilities.find((x: any) => x.id === 'autonomous_embodiment');
+    const arhd = body.capabilities.find((x: any) => x.id === 'cot_arhd');
     const csae = body.capabilities.find((x: any) => x.id === 'cognitive.csae');
+    const autonomous = body.capabilities.find((x: any) => x.id === 'autonomous_embodiment');
     const internal = body.capabilities.find((x: any) => x.id === 'ai.generate');
     const legacyArhd = getN02CapabilityEvidence('cot_arhd');
 
-    assert.ok(legacyArhd, 'legacy ARHD evidence remains in its own 29-entry ledger');
+    assert.ok(legacyArhd, 'ARHD remains in the historical evidence ledger');
     assert.equal(legacyArhd.provider, 'LOCAL_DETERMINISTIC');
-    assert.equal(body.capabilities.some((x: any) => x.id === 'cot_arhd'), false);
+    assert.equal(arhd.status, 'AVAILABLE');
+    assert.equal(arhd.readiness.handlerRegistered, true);
+    assert.equal(arhd.readiness.provider, 'LOCAL_DETERMINISTIC');
+    assert.equal(arhd.readiness.behaviorTested, true);
+    assert.equal(arhd.readiness.e2eValidated, false);
 
     assert.equal(csae.status, 'AVAILABLE');
     assert.equal(csae.readiness.provider, 'LOCAL_COGNITIVE_PIPELINE');
