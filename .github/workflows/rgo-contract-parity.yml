@@ -1,0 +1,33 @@
+name: N02 RGO contract parity
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'src/rgo/RgoFinding.ts'
+      - 'src/rgo/RgoFinding.test.ts'
+      - '.github/workflows/rgo-contract-parity.yml'
+  push:
+    branches:
+      - 'ro-ciclo-05/n02-rgo-contract-parity-2026-12-26'
+    paths:
+      - 'src/rgo/RgoFinding.ts'
+      - 'src/rgo/RgoFinding.test.ts'
+      - '.github/workflows/rgo-contract-parity.yml'
+permissions:
+  contents: read
+concurrency:
+  group: n02-rgo-contract-parity-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.x'
+      - name: Validate N02 canonical RGO adapter
+        run: node --experimental-transform-types --loader ./scripts/n02-ts-extension-loader.mjs --test src/rgo/RgoFinding.test.ts
+      - name: TypeScript validation
+        run: npm install --no-audit --no-fund && npm run lint
