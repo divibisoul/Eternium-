@@ -1,4 +1,5 @@
 name: N02 Capability Evidence
+# Branch-scoped push validation keeps the evidence ledger and runtime tests observable.
 run-name: N02 evidence validation — ${{ github.sha }}
 
 concurrency:
