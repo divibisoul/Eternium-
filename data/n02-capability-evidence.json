@@ -1,0 +1,1025 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot": {
+    "repository": "divibisoul/Eternium-",
+    "branch": "main",
+    "commit": "1fec2ee2682fa962afb746d0cdc8fbcf398abf35",
+    "date": "2026-12-25"
+  },
+  "historical_counts": {
+    "total": 29,
+    "core_8": 8,
+    "external_21": 21
+  },
+  "current_counts": {
+    "handler_registered_expected": 29,
+    "gemini_dependent": 24,
+    "local": 5,
+    "direct_behavior_tested": 5,
+    "stubbed_provider_behavior_tested": 24,
+    "behavior_tested_total": 29,
+    "registration_and_agent_boundary_tested": 2,
+    "live_provider_e2e_validated": 0,
+    "upstream_integrated": 0
+  },
+  "semantics": {
+    "handler_registered": "A handler key is present in the N02 bridge and installed in the canonical runtime; this proves a dispatch path, not provider connectivity or successful execution.",
+    "behavior_tested": "A test invokes the capability behavior and asserts a meaningful output. Presence-only tests do not qualify.",
+    "e2e_validated": "A real process-level capability invocation completes against the required provider or external service. Current count is zero for these 29.",
+    "upstream_integrated": "The handler calls the named upstream service directly. Triage references and Gemini wrappers do not qualify."
+  },
+  "authentication": {
+    "scope": "GLOBAL_MESH_INGRESS",
+    "modes": [
+      "HMAC",
+      "TOKEN",
+      "DEV_OPEN",
+      "MISSING"
+    ],
+    "capability_specific_authorization": false
+  },
+  "capabilities": [
+    {
+      "id": "acai",
+      "runtime_id": "acai",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "AUDIO_TRANSCRIPTION_AND_GEMINI_SYNTHESIS",
+      "limitations": [
+        "shared Gemini provider",
+        "no capability-specific behavior test",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "mpvs",
+      "runtime_id": "mpvs",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "GENERATIVE_REASONING",
+      "limitations": [
+        "shared Gemini provider",
+        "no capability-specific behavior test",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "neural_forge",
+      "runtime_id": "neural_forge",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "NEURAL_MODEL_DESIGN_AND_REASONING",
+      "limitations": [
+        "agent boundary tested; handler behavior not directly tested",
+        "no training-job E2E",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ],
+      "registration_and_agent_boundary_tested": true,
+      "registration_test_evidence": [
+        "src/soul-mesh/N02FunctionalCapabilities.test.ts",
+        "api/n02-runtime-status.test.ts"
+      ]
+    },
+    {
+      "id": "csae",
+      "runtime_id": "cognitive.csae",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "LOCAL_COGNITIVE_PIPELINE",
+      "provider_config_env": [],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "DIRECT_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "LOCAL_COGNITIVE_SYNTHESIS",
+      "limitations": [
+        "no direct behavior test",
+        "no end-to-end capability test"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "asc",
+      "runtime_id": "asc",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "SCIENTIFIC_DISCOVERY_REASONING",
+      "limitations": [
+        "agent boundary tested; handler behavior not directly tested",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ],
+      "registration_and_agent_boundary_tested": true,
+      "registration_test_evidence": [
+        "src/soul-mesh/N02FunctionalCapabilities.test.ts",
+        "api/n02-runtime-status.test.ts"
+      ]
+    },
+    {
+      "id": "einstein_code",
+      "runtime_id": "einstein_code",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "CODE_REASONING_AND_PROPOSALS",
+      "limitations": [
+        "no code execution proof",
+        "no capability-specific behavior test"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "dcrs",
+      "runtime_id": "resource.dcrs",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "LOCAL_COGNITIVE_PIPELINE",
+      "provider_config_env": [],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "DIRECT_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "LOCAL_RESOURCE_DECISION_SYNTHESIS",
+      "limitations": [
+        "no direct behavior test",
+        "no external resource actuation"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "bnc_v2",
+      "runtime_id": "neural.bnc_v2",
+      "historical_bucket": "CORE_8",
+      "handler_path": "src/soul-mesh/N02AIProviderBridge.ts",
+      "handler_registered_expected": true,
+      "provider": "LOCAL_COGNITIVE_PIPELINE",
+      "provider_config_env": [],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "DIRECT_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": null,
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "LOCAL_BNC_COGNITIVE_PIPELINE",
+      "limitations": [
+        "no direct behavior test",
+        "no external provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/N02AIProviderBridge.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CoreHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "multimodal_cortex",
+      "runtime_id": "multimodal_cortex",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/MultimodalCortexHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "MULTIMODAL_GEMINI_PROMPTING",
+      "limitations": [
+        "handler registration tested only",
+        "no dedicated upstream brain-system integration",
+        "no live multimodal provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/MultimodalCortexHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "autonomous_embodiment",
+      "runtime_id": "autonomous_embodiment",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/AutonomousEmbodimentHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "DECISION_PLAN_ONLY",
+      "limitations": [
+        "actuator_available=false",
+        "no physical actuator or embodied runtime",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/AutonomousEmbodimentHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "biomolecular_designer",
+      "runtime_id": "biomolecular_designer",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/BiomolecularDesignerHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "IN_SILICO_DESIGN_ONLY",
+      "limitations": [
+        "no wet-lab validation",
+        "no experimental transaction",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/BiomolecularDesignerHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "reality_synthesis",
+      "runtime_id": "reality_synthesis",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/RealitySynthesisHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "WORLD_MODEL_TEXT_ONLY",
+      "limitations": [
+        "no simulator or 4D world runtime configured",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/RealitySynthesisHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "strategic_planning",
+      "runtime_id": "strategic_planning",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/StrategicPlanningHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "PLAN_PROPOSAL_ONLY",
+      "limitations": [
+        "does not execute external resource changes",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/StrategicPlanningHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "adaptation_module",
+      "runtime_id": "adaptation_module",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/AdaptationModuleHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "ADAPTATION_ANALYSIS_ONLY",
+      "limitations": [
+        "no proven live model-weight update",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/AdaptationModuleHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "scre",
+      "runtime_id": "scre",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/ScreHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "CODE_REVIEW_AND_PROPOSAL_ONLY",
+      "limitations": [
+        "does not apply patches or commits",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/ScreHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "ecas",
+      "runtime_id": "ecas",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/EcasHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "ARCHITECTURE_SYNTHESIS_ONLY",
+      "limitations": [
+        "no deployment or infrastructure mutation",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/EcasHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "eus",
+      "runtime_id": "eus",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/EusHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "EPISTEMIC_SYNTHESIS_ONLY",
+      "limitations": [
+        "no verified external knowledge ingestion",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/EusHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "mlfg",
+      "runtime_id": "mlfg",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/MlfgHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "META_LEARNING_DESIGN_ONLY",
+      "limitations": [
+        "no training job execution",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/MlfgHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "emergent_cognition",
+      "runtime_id": "emergent_cognition",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/EmergentCognitionHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "SUBTASK_PLANNING_ONLY",
+      "limitations": [
+        "no independent worker execution proven",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/EmergentCognitionHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "skill_acquisition",
+      "runtime_id": "skill_acquisition",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/SkillAcquisitionHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "SKILL_EXTRACTION_ONLY",
+      "limitations": [
+        "no tool execution proven",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/SkillAcquisitionHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "uci",
+      "runtime_id": "uci",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/UciHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "PROTOCOL_MAPPING_ONLY",
+      "limitations": [
+        "no external endpoint integration",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/UciHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "ethical_governance",
+      "runtime_id": "ethical_governance",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/EthicalGovernanceHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "GOVERNANCE_REVIEW_ONLY",
+      "limitations": [
+        "no policy enforcement mechanism",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/EthicalGovernanceHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "strategic_defense",
+      "runtime_id": "strategic_defense",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/StrategicDefenseHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "RISK_ANALYSIS_ONLY",
+      "limitations": [
+        "no defensive actuation",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/StrategicDefenseHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "existential_safety",
+      "runtime_id": "existential_safety",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/ExistentialSafetyHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "SAFETY_REVIEW_ONLY",
+      "limitations": [
+        "no policy enforcement mechanism",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/ExistentialSafetyHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "einstein_reasoning",
+      "runtime_id": "einstein_reasoning",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/ScientificReasoningHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "SCIENTIFIC_REASONING_ONLY",
+      "limitations": [
+        "no external scientific-data validation",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/ScientificReasoningHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "einstein_quantum",
+      "runtime_id": "einstein_quantum",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/EinsteinQuantumHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "PROBABILISTIC_MODEL_ONLY",
+      "limitations": [
+        "no quantum hardware or quantum-service transaction",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/EinsteinQuantumHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "cot_arhd",
+      "runtime_id": "cot_arhd",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/CotArhdHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "LOCAL_DETERMINISTIC",
+      "provider_config_env": [],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "DIRECT_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "LOCAL_DETERMINISTIC_SCHEDULING",
+      "limitations": [
+        "unit behavior tested",
+        "no live resource actuation"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/CotArhdHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+      ]
+    },
+    {
+      "id": "cot_drc",
+      "runtime_id": "cot_drc",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/CotDrcHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "GEMINI",
+      "provider_config_env": [
+        "GEMINI_API_KEY",
+        "GOOGLE_API_KEY",
+        "API_KEY"
+      ],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "STUBBED_PROVIDER_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "TASK_DECOMPOSITION_ONLY",
+      "limitations": [
+        "no parallel executor transaction",
+        "no live provider E2E"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/CotDrcHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02ExternalHandlerBehavior.test.ts"
+      ]
+    },
+    {
+      "id": "cot_area",
+      "runtime_id": "cot_area",
+      "historical_bucket": "EXTERNAL_21",
+      "handler_path": "src/soul-mesh/handlers/CotAreaHandler.ts",
+      "handler_registered_expected": true,
+      "provider": "LOCAL_DETERMINISTIC",
+      "provider_config_env": [],
+      "provider_connection": "NOT_PROBED",
+      "behavior_test": "DIRECT_BEHAVIOR",
+      "e2e_validated": false,
+      "real_transaction_verified": false,
+      "upstream_integrated": false,
+      "upstream_reference": "docs/N02-OSS-TRIAGE-ROUTING.json",
+      "authorization_scope": "GLOBAL_MESH_INGRESS",
+      "capability_specific_authorization": false,
+      "execution_scope": "LOCAL_DETERMINISTIC_POPULATION_EVOLUTION",
+      "limitations": [
+        "unit behavior tested",
+        "no production self-modification"
+      ],
+      "evidence_paths": [
+        "src/soul-mesh/N02AIProviderBridge.ts",
+        "src/soul-mesh/N02CapabilityRuntime.ts",
+        "src/soul-mesh/handlers/CotAreaHandler.ts"
+      ],
+      "test_evidence": [
+        "src/soul-mesh/N02CatalogOnlyHandlers.test.ts"
+      ]
+    }
+  ]
+}

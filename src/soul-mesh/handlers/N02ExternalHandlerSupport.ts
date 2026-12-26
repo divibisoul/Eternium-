@@ -29,9 +29,27 @@ function extractJson(text: string): string {
   const end = Math.max(text.lastIndexOf('}'), text.lastIndexOf(']'));
   return end > start ? text.slice(start, end + 1) : text.trim();
 }
+export type N02ExternalProviderTestOverride = {
+  text?: (prompt: string, correlationId: string) => Promise<string>;
+  vision?: (imageBase64: string, mimeType: string, prompt: string, correlationId: string) => Promise<string>;
+  transcribe?: (audioBase64: string, mimeType: string) => Promise<string>;
+};
+
+let externalProviderTestOverride: N02ExternalProviderTestOverride | null = null;
+
+/** Test-only injection. Production callers cannot replace the Gemini provider. */
+export function setN02ExternalProviderOverrideForTests(override: N02ExternalProviderTestOverride): () => void {
+  const env = (globalThis as any).process?.env ?? {};
+  if (env.NODE_ENV !== 'test') throw new Error('N02_EXTERNAL_PROVIDER_OVERRIDE_TEST_ONLY');
+  const previous = externalProviderTestOverride;
+  externalProviderTestOverride = override;
+  return () => { externalProviderTestOverride = previous; };
+}
+
 export function createExternalProvider() {
   return {
     async text(prompt: string, correlationId: string): Promise<string> {
+      if (externalProviderTestOverride?.text) return externalProviderTestOverride.text(prompt, correlationId);
       const cognitive = await n02CognitivePipeline.process(prompt, correlationId);
       const response = await processUserDirective(SystemAspect.SYNTHESIS, [{ role: 'user', parts: [{ text: prompt }] }], false, [], false, cognitive);
       return response.text;
@@ -42,10 +60,14 @@ export function createExternalProvider() {
       catch (error) { throw new Error('N02_EXTERNAL_JSON_INVALID:' + context + ':' + (error instanceof Error ? error.message : String(error))); }
     },
     async vision(imageBase64: string, mimeType: string, prompt: string, correlationId: string): Promise<string> {
+      if (externalProviderTestOverride?.vision) return externalProviderTestOverride.vision(imageBase64, mimeType, prompt, correlationId);
       const cognitive = await n02CognitivePipeline.process(prompt, correlationId);
       const response = await processUserDirective(SystemAspect.SYNTHESIS, [{ role: 'user', parts: [{ inlineData: { mimeType, data: imageBase64 } }, { text: prompt }] }], false, [], false, cognitive);
       return response.text;
     },
-    async transcribe(audioBase64: string, mimeType: string): Promise<string> { return transcribeAudio(audioBase64, mimeType); },
+    async transcribe(audioBase64: string, mimeType: string): Promise<string> {
+      if (externalProviderTestOverride?.transcribe) return externalProviderTestOverride.transcribe(audioBase64, mimeType);
+      return transcribeAudio(audioBase64, mimeType);
+    },
   };
 }

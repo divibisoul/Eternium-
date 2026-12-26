@@ -11,7 +11,7 @@ const CATALOG_ONLY = [
   'cot_arhd','cot_drc','cot_area',
 ] as const;
 
-test('all 21 catalog-only capabilities expose real bridge handlers', () => {
+test('all 21 historical external capabilities have registered bridge handlers (registration evidence only)', () => {
   const bridge = createN02AIProviderBridge();
   for (const id of CATALOG_ONLY) {
     assert.equal(typeof bridge[id], 'function', id + ' must have a handler');

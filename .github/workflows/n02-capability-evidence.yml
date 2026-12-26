@@ -1,0 +1,57 @@
+name: N02 Capability Evidence
+# Branch-scoped push validation keeps the evidence ledger and runtime tests observable.
+run-name: N02 evidence validation — ${{ github.sha }}
+
+concurrency:
+  group: n02-capability-evidence-${{ github.ref }}
+  cancel-in-progress: true
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - 'ro-ciclo-05/**'
+    paths:
+      - 'data/n02-capability-evidence.json'
+      - 'src/soul-mesh/N02CapabilityReadiness.ts'
+      - 'src/soul-mesh/N02CapabilityRuntime.ts'
+      - 'src/soul-mesh/N02CapabilityCatalog.ts'
+      - 'src/soul-mesh/N02CapabilityEvidence.test.ts'
+      - 'src/soul-mesh/N02ExternalHandlerBehavior.test.ts'
+      - 'src/soul-mesh/N02CoreHandlerBehavior.test.ts'
+      - 'src/soul-mesh/N02AIProviderBridge.ts'
+      - 'src/soul-mesh/handlers/N02ExternalHandlerSupport.ts'
+      - 'src/soul-mesh/N02FunctionalCapabilities.test.ts'
+      - 'src/soul-mesh/N02CatalogOnlyHandlers.test.ts'
+      - 'api/capabilities.ts'
+      - 'api/capabilities-readiness.test.ts'
+      - 'api/n02-runtime-status.test.ts'
+      - 'scripts/n02-capability-ledger.cjs'
+      - 'tsconfig.json'
+      - '.github/workflows/n02-capability-evidence.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install --no-audit --no-fund
+      - name: Build evidence ledger
+        run: node scripts/n02-capability-ledger.cjs
+      - name: Upload N02 evidence ledger
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: n02-capability-evidence-ledger
+          path: artifacts/n02-capability-ledger.json
+          if-no-files-found: warn
+      - name: Run N02 evidence and runtime tests
+        run: npx tsx --test src/soul-mesh/N02CapabilityEvidence.test.ts src/soul-mesh/N02ExternalHandlerBehavior.test.ts src/soul-mesh/N02CoreHandlerBehavior.test.ts src/soul-mesh/N02FunctionalCapabilities.test.ts src/soul-mesh/N02CatalogOnlyHandlers.test.ts api/n02-runtime-status.test.ts api/capabilities-readiness.test.ts
+      - name: Build application
+        run: npm run build

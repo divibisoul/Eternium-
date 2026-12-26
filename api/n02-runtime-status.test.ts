@@ -19,6 +19,14 @@ test('N02 runtime status endpoint exposes measured executor state', () => {
   assert.ok(body.executableCapabilities.includes('asc'));
   assert.ok(Array.isArray(body.agents));
   assert.equal(body.source, 'N02-runtime-status-endpoint');
+  assert.equal(body.aiBridgeConnected, null);
+  assert.equal(body.aiBridgeConnectionStatus, 'NOT_PROBED');
+  assert.equal(body.aiBridgeHandlerRegistered, true);
+  assert.equal(body.executionCoverage.basis, 'HANDLER_REGISTRATION_ONLY');
+  assert.ok(Array.isArray(body.behaviorTestedCapabilities));
+  assert.ok(Array.isArray(body.e2eValidatedCapabilities));
+  assert.equal(body.providerReadiness.gemini.connection, 'NOT_PROBED');
+  assert.ok(['HMAC_CONFIGURED', 'HMAC_MISCONFIGURED', 'TOKEN_CONFIGURED', 'DEV_OPEN', 'MISSING'].includes(body.authentication.mode));
 });
 
 test('N02 runtime status endpoint rejects non-GET requests', () => {

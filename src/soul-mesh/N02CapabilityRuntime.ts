@@ -4,6 +4,7 @@ import { generateWithOllama, ollamaConfigured } from './N02OllamaProviderBridge'
 import { SoulMeshAgentRegistry } from './SoulMeshAgentRegistry';
 import { createSoulMeshAgent } from './SoulMeshAgentContract';
 import { requestPeerCapability } from '../../api/soul-mesh/peer-client';
+import { N02_CAPABILITY_EVIDENCE, getN02ProviderReadiness } from './N02CapabilityReadiness';
 
 /** N02 runtime: Mesh handlers are wired to existing provider/service code, never to placeholders. */
 export const n02CapabilityRuntime = new SoulMeshCapabilityExecutor();
@@ -149,17 +150,40 @@ export async function executeN02Agent(message: Parameters<typeof n02CapabilityRu
 
 export function getN02RuntimeStatus() {
   const declaredCapabilities = n02CapabilityRuntime.registry.getAll().map(c => c.id).sort();
+  // This list is dispatchable handler registration, not provider connectivity or E2E proof.
   const executableCapabilities = n02CapabilityRuntime.listExecutable().sort();
+  const providerReadiness = getN02ProviderReadiness();
+  const behaviorTestedCapabilities = N02_CAPABILITY_EVIDENCE
+    .filter(item => item.behavior_test === 'DIRECT_BEHAVIOR')
+    .map(item => item.id)
+    .sort();
+  const e2eValidatedCapabilities = N02_CAPABILITY_EVIDENCE
+    .filter(item => item.e2e_validated)
+    .map(item => item.id)
+    .sort();
 
   return {
     nucleus: 'N02' as const,
     declaredCapabilities,
     executableCapabilities,
+    registeredHandlerCapabilities: executableCapabilities,
+    behaviorTestedCapabilities,
+    e2eValidatedCapabilities,
     agents: n02AgentRegistry.list().map(agent => ({ id: agent.id, capabilities: agent.capabilities })),
-    aiBridgeConnected: executableCapabilities.includes('ai.generate'),
+    aiBridgeConnected: null,
+    aiBridgeConnectionStatus: 'NOT_PROBED' as const,
+    aiBridgeHandlerRegistered: executableCapabilities.includes('ai.generate'),
+    aiProviderConfigured: providerReadiness.gemini.configured,
+    aiProviderConnection: providerReadiness.gemini.connection,
+    providerReadiness,
+    authentication: providerReadiness.authentication,
     executionCoverage: {
+      basis: 'HANDLER_REGISTRATION_ONLY' as const,
       declared: declaredCapabilities.length,
+      registered: executableCapabilities.length,
       executable: executableCapabilities.length,
+      behaviorTested: behaviorTestedCapabilities.length,
+      e2eValidated: e2eValidatedCapabilities.length,
       ratio: declaredCapabilities.length > 0 ? executableCapabilities.length / declaredCapabilities.length : 0,
     },
   };
