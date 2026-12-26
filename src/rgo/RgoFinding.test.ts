@@ -1,23 +1,70 @@
-import test from 'node:test';
 import assert from 'node:assert/strict';
-import { deriveRgoDual, createN02RgoMeshMessage } from './RgoFinding';
+import test from 'node:test';
+import { createN02RgoMeshMessage, deriveRgoDual, validateRgoFinding } from './RgoFinding';
 
 const base = {
-  schema_version: '1.0.0' as const, finding_id: 'n02-1', object_id: 'o1', timestamp: new Date().toISOString(),
-  correlation_id: 'c1', trace_id: 't1', source: { system: 'test', module: 'rgo', version: '1.0.0' },
+  schema_version: '1.0.0' as const,
+  finding_id: 'n02-1',
+  object_id: 'o1',
+  timestamp: new Date().toISOString(),
+  correlation_id: 'c1',
+  trace_id: 't1',
+  source: { system: 'N02', module: 'test', version: '1.0.0' },
   epistemic: { mode: 'INSPECTION' as const, verification_state: 'VERIFIED' as const },
   actionability: { status: 'ACTIONABLE' as const },
-  failure: { type: 'BUG', description: 'x', nature: 'test' },
-  correction_boundary: { problem_to_resolve: 'x', required_property: 'validate' },
-  dual: { status: 'UNRESOLVED' as const }, evidence: [{ id: 'e1', kind: 'test', ref: 'test://rgo' }],
-  provenance: { origin: 'test', input_hash: 'sha256:x' },
+  failure: { type: 'BUG', description: 'test', nature: 'functional' },
+  correction_boundary: { problem_to_resolve: 'test', required_property: 'validation' },
+  dual: { status: 'UNRESOLVED' as const },
+  evidence: [{ id: 'e1', kind: 'test', ref: 'test://rgo' }],
+  provenance: { origin: 'test', input_hash: 'sha256:test' },
 };
-test('N02 derives only from declared correction boundary', () => assert.equal(deriveRgoDual(base).dual.status, 'DERIVED_FROM_CONTRACT'));
-test('N02 builds canonical Mesh event with correlation', () => {
-  const message = createN02RgoMeshMessage(base);
-  assert.equal(message.capability, 'rgo.finding.ingest'); assert.equal(message.correlationId, 'c1');
+
+test('N02 derives a dual only when both correction-boundary fields exist', () => {
+  assert.equal(deriveRgoDual(base).dual.status, 'DERIVED_FROM_CONTRACT');
+  const unresolved = deriveRgoDual({
+    ...base,
+    correction_boundary: { problem_to_resolve: '', required_property: 'validation' },
+  });
+  assert.deepEqual(unresolved.dual, { status: 'UNRESOLVED' });
 });
-test('N02 leaves dual unresolved when no required property exists', () => {
-  const unresolved = { ...base, correction_boundary: { problem_to_resolve: 'x' } };
-  assert.equal(deriveRgoDual(unresolved).dual.status, 'UNRESOLVED');
+
+test('N02 emits the exact canonical Go wire shape while preserving local compatibility', () => {
+  const canonical = validateRgoFinding(base);
+  assert.equal(canonical.failure.title, '');
+  assert.equal(canonical.correction_boundary.required_property, 'validation');
+  assert.deepEqual(canonical.capability, {});
+  const msg = createN02RgoMeshMessage(base);
+  assert.equal(msg.source, 'N02');
+  assert.equal(msg.target, 'N07');
+  assert.equal(msg.capability, 'rgo.finding.ingest');
+  assert.equal(msg.correlationId, 'c1');
+  assert.equal(msg.meta?.traceId, 't1');
+  assert.equal(msg.payload.dual.status, 'DERIVED_FROM_CONTRACT');
+});
+
+test('N02 rejects invalid timestamp and enum values', () => {
+  assert.throws(() => validateRgoFinding({ ...base, timestamp: 'yesterday' }), /RGO_TIMESTAMP_INVALID/);
+  assert.throws(() => validateRgoFinding({ ...base, actionability: { status: 'MAYBE' } as never }), /RGO_ACTIONABILITY_INVALID/);
+  assert.throws(() => validateRgoFinding({ ...base, epistemic: { mode: 'MAGIC', verification_state: 'VERIFIED' } as never }), /RGO_EPISTEMIC_MODE_INVALID/);
+});
+
+test('N02 rejects malformed evidence and inconsistent derived duals', () => {
+  assert.throws(() => validateRgoFinding({ ...base, evidence: [{ id: '', kind: 'test', ref: 'test://rgo' }] }), /RGO_EVIDENCE_REF_INVALID/);
+  assert.throws(() => validateRgoFinding({
+    ...base,
+    dual: { status: 'DERIVED_FROM_CONTRACT', property: 'different', evidence_refs: ['e1'] },
+  }), /RGO_DUAL_PROPERTY_MISMATCH/);
+  assert.throws(() => validateRgoFinding({
+    ...base,
+    dual: { status: 'DERIVED_FROM_CONTRACT', property: 'validation', evidence_refs: ['wrong'] },
+  }), /RGO_DUAL_EVIDENCE_MISMATCH/);
+});
+
+test('N02 leaves a dual unresolved rather than inventing a missing correction boundary', () => {
+  const unresolved = deriveRgoDual({
+    ...base,
+    correction_boundary: { problem_to_resolve: 'test', required_property: '' },
+  });
+  assert.equal(unresolved.dual.status, 'UNRESOLVED');
+  assert.equal(unresolved.dual.property, undefined);
 });
