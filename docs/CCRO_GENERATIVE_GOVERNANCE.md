@@ -53,3 +53,18 @@ Output: typed result or explicit failure, provider/model/version, evidence/sourc
 
 ## Optimization acceptance
 A material N02 optimization must show: source inspection; owner/handler mapping; preventive and generative mechanisms; direct positive/negative/boundary tests; provider provenance; Mesh contract tests; exact commit CI; and real provider/peer execution before claiming integrated or online. No mock response, static catalog or successful HTTP status alone qualifies.
+
+
+## Cross-cutting addendum — reciprocal reasoning perspectives and evidence-preserving descent
+
+**State:** proposed N02-specific application; no provider or federation status is promoted by this document.  
+**Source:** current SOUL/CC–RO direction received 2026-12-28; technical synthesis, not a verbatim history export.
+
+- Preserve each reasoning perspective with its prompt/model/provider, context, scope, provenance and epistemic status. A narrower or earlier output may expose a useful distinction or boundary case.
+- Compare perspectives in both directions (A→B and B→A); record the third result separately. Do not collapse outputs, infer truth from breadth, or treat agreement as independent evidence when the same source/model produced both.
+- A capability label without a bound handler, schema, provider, permission, test and execution trace is a GAP/UNKNOWN, not an executable capability.
+- When a limit or unknown appears, branch investigation across prompt, context, provider, model, handler, schema, source and authorization. Follow newly discovered dependencies back to affected prior contracts without rewriting their historical state.
+- Preserve the boundary: N02 owns specialized reasoning; N07 remains the control plane and execution boundary; N05 owns retrieval; N06 owns cognitive planning/authorization; SARA owns its governance and continuity functions.
+- A typed model output is not an authorization or external action. Keep confidence, evidence, decision, authorization, execution and observed fruit distinct.
+
+**Acceptance:** reciprocal comparison traces, third artifact with provenance, gap branches, provider/handler tests, canonical RGO contract parity, HMAC interoperability and real peer evidence before integrated status.
