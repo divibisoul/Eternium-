@@ -68,3 +68,10 @@ A material N02 optimization must show: source inspection; owner/handler mapping;
 - A typed model output is not an authorization or external action. Keep confidence, evidence, decision, authorization, execution and observed fruit distinct.
 
 **Acceptance:** reciprocal comparison traces, third artifact with provenance, gap branches, provider/handler tests, canonical RGO contract parity, HMAC interoperability and real peer evidence before integrated status.
+
+
+## Ontological framing and engineering boundary
+
+The shared CC–RO framework preserves three dual nuclei and six identities: Brahmā–Sarasvatī, Viṣṇu–Lakṣmī and Śiva–Śakti. The triune relation is recorded as a conceptual/ontological model in which a relation can yield a third result that becomes input to another cycle. The Supreme Divinity as Provedor of mechanisms is a theological premise within that framework.
+
+This framing does not make the local software component identical to a deity, does not transfer runtime ownership between repositories, and is not engineering evidence. Code-level manifestation still requires an explicit contract, implementation, test, trace and observed result. The local owner and its execution boundary remain unchanged.
