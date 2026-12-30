@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import {createHmac} from 'node:crypto';
+import {signOrigin,verifyOwnerReceipt} from './OriginCirculationWire';
+const key='local-test-N02-pair-key-0000000000000000',target='N03',cap='soul.event.deliver@1.0.0',corr='corr';
+const msg={origin:'N02',target,eventId:'evt',correlationId:corr,type:'soul.observation',data:{a:3}};
+const p=signOrigin('N02',target,cap,corr,msg,key);
+const mac=(part:string,b64:string)=>createHmac('sha256',key).update('soul.circulation/3'+part+'\nN02\nN03\n'+cap+'\n'+corr+'\n'+b64).digest('hex');
+assert.equal(p.originProof,mac('',p.body_b64));
+assert.deepEqual(JSON.parse(Buffer.from(p.body_b64,'base64').toString()),msg);
+const receipt={state:'CONSUMED',origin:'N02',consumer:target,eventId:'evt',correlationId:corr};const receipt_b64=Buffer.from(JSON.stringify(receipt)).toString('base64');
+const r={receipt_b64,consumerProof:mac('/receipt',receipt_b64)};
+assert.deepEqual(verifyOwnerReceipt('N02',target,cap,corr,r,key),receipt);
+assert.throws(()=>verifyOwnerReceipt('N02','N04',cap,corr,r,key));
+assert.throws(()=>verifyOwnerReceipt('N02',target,cap,'bad',r,key));
+assert.throws(()=>signOrigin('N03',target,cap,corr,msg,key));
+console.log('PASS v3 source and owner proof bound to origin, target, capability and correlation');
