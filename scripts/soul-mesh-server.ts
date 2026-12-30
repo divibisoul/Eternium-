@@ -1,3 +1,4 @@
+import {EVENT as N01_EVENT, CONTROL as N01_CONTROL,n01CirculationReady} from '../src/soul-mesh/N01CirculationReceiver';
 import { createServer, type IncomingMessage, type ServerResponse } from "node:http";
 import process from "node:process";
 import { SOUL_MESH_CAPABILITIES } from "../src/soul-mesh/SoulMeshCapabilities.ts";
@@ -58,7 +59,8 @@ function discovery() {
       tools: capability.tools ?? [],
       context: capability.context ?? []
     })),
-    executableCapabilities: n02CapabilityRuntime.listExecutable(),
+    scopedFederatedIngress: n01CirculationReady() ? [N01_EVENT,N01_CONTROL] : [],
+    executableCapabilities: [...n02CapabilityRuntime.listExecutable(),...(n01CirculationReady()?[N01_EVENT,N01_CONTROL]:[])],
     runtimeBound: true,
     transport: { protocol: "http", endpoint: "http://" + HOST + ":" + PORT + "/api/soul-mesh" },
     runtime: "Eternium-N02"

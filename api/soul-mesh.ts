@@ -1,3 +1,4 @@
+import { EVENT as N01_EVENT, CONTROL as N01_CONTROL, receiveN01Circulation, n01CirculationReady } from '../src/soul-mesh/N01CirculationReceiver';
 import {sendTo as sendSaraPeer} from './soul-mesh/peer-client.ts';
 import {saraMeshPlan,saraMeshRelay,saraShadow} from './soul-mesh/SaraMeshRouting.ts';
 const sendSara=async(cap:string,payload:Record<string,unknown>,corr:string)=>(await sendSaraPeer('N01',cap,payload,17000,0,corr)).payload;
@@ -13,7 +14,7 @@ const NUCLEUS_ID = 'N02' as const;
 const NUCLEI = new Set(['N01', 'N02', 'N03', 'N04', 'N05', 'N06', 'N07']);
 const PEERS = ['N01', 'N03', 'N04', 'N05', 'N06', 'N07'] as const;
 const OCTACORE_CAPABILITY = 'octacore.execute';
-const declaredCapabilities = () => ['mesh.resident.describe@1.0.0', ...SOUL_MESH_CAPABILITIES.map(c => c.id), 'sara.health', 'sara.cycle', 'sara.audit', 'sara.regenerate', 'sara.state', 'sara.capabilities', 'sara.trace'];
+const declaredCapabilities = () => ['mesh.resident.describe@1.0.0', ...(n01CirculationReady()?[N01_EVENT,N01_CONTROL]:[]), ...SOUL_MESH_CAPABILITIES.map(c => c.id), 'sara.health', 'sara.cycle', 'sara.audit', 'sara.regenerate', 'sara.state', 'sara.capabilities', 'sara.trace'];
 const MAX_BODY_BYTES = 1_000_000;
 const MAX_CLOCK_SKEW_MS = 30_000;
 const REPLAY_WINDOW_MS = 5 * 60_000;
@@ -219,9 +220,15 @@ export default async function handler(req:any,res:any) {
   const headerCorrelation = String(req.headers['x-soul-correlation-id'] ?? '').trim();
   if (headerCorrelation && headerCorrelation !== m.correlationId) return res.status(400).json({ error:'CORRELATION_ID_MISMATCH', correlationId:m.correlationId });
   if (!meshAuthorized(req, m)) return res.status(401).json({ error:'UNAUTHORIZED' });
+  const reservedCirculation=m.capability===N01_EVENT||m.capability===N01_CONTROL;
+  if(reservedCirculation&&(m.kind!=='request'||!verifyHmac(m,req)))return res.status(401).json({error:'CIRCULATION_MESH_HMAC_REQUIRED'});
   if (m.kind !== 'request') return res.status(202).json({ accepted:true, correlationId:m.correlationId, source:NUCLEUS_ID, target:m.source, contractVersion:SOUL_MESH_CONTRACT_VERSION });
   if (!acceptOnce(m.id)) return res.status(409).json({ error:'REPLAY_DETECTED', correlationId:m.correlationId });
 
+  if(reservedCirculation){
+    try{const result=await receiveN01Circulation(m);const out=envelope(m,'response',result);return res.status(out.status).json(out.body);}
+    catch(error){const e=error as Error & {status?:number};const out=envelope(m,'error',{code:e.message},e.status??502);return res.status(out.status).json(out.body);}
+  }
   if (m.capability === 'mesh.resident.describe@1.0.0') { const out = envelope(m, 'response', N02_RESIDENT_AGENT); return res.status(out.status).json(out.body); }
   if (m.capability === 'mesh.handshake') {
     const out = envelope(m, 'response', {
@@ -238,7 +245,7 @@ export default async function handler(req:any,res:any) {
     const out = envelope(m, 'response', {
       nucleus: NUCLEUS_ID, peers:[...PEERS], protocol:'soul-mesh/1', contractVersion:SOUL_MESH_CONTRACT_VERSION, status:'online',
       declaredCapabilities: declaredCapabilities(),
-      executableCapabilities:n02CapabilityRuntime.listExecutable(),
+      executableCapabilities:[...n02CapabilityRuntime.listExecutable(),...(n01CirculationReady()?[N01_EVENT,N01_CONTROL]:[])],
       agents:n02AgentRegistry.list().map(agent => ({ id:agent.id, capabilities:agent.capabilities })), residentAgent:N02_RESIDENT_AGENT,
       transports:['http','supabase-realtime'],
       channels:{ in:PEERS.map(p=>`N02.IN.${p}`), out:PEERS.map(p=>`N02.OUT.${p}`) },
