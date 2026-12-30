@@ -8,6 +8,7 @@ import type { SoulMeshMessage } from './SoulMeshProtocol';
 export type SoulMeshAgentResult = {
   status: 'ok';
   nucleus: 'N02';
+  agentId: string;
   capability: string;
   correlationId: string;
   result: unknown;
@@ -32,6 +33,7 @@ export function createSoulMeshAgent(
       return {
         status: 'ok',
         nucleus: 'N02',
+        agentId: id,
         capability: message.capability,
         correlationId: message.correlationId,
         result: await handler(message),
