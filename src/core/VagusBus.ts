@@ -3,6 +3,7 @@ export type VagusSignalKind =
   | 'csae.plan'
   | 'dcrs.allocation'
   | 'pipeline.error'
+  | 'soul.observation.outbound'
   | 'soul.observation.received'
   | 'soul.vagus.control';
 
@@ -53,7 +54,7 @@ export class VagusBus {
     };
 
     const handlers = [...(this.subscriptions.get(kind) ?? [])];
-    await Promise.all(handlers.map(handler => handler(kind==='soul.observation.received'||kind==='soul.vagus.control'?structuredClone(signal):signal)));
+    await Promise.all(handlers.map(handler => handler(kind==='soul.observation.received'||kind==='soul.observation.outbound'||kind==='soul.vagus.control'?structuredClone(signal):signal)));
     return signal;
   }
 
