@@ -2,7 +2,9 @@ export type VagusSignalKind =
   | 'bnc.signal'
   | 'csae.plan'
   | 'dcrs.allocation'
-  | 'pipeline.error';
+  | 'pipeline.error'
+  | 'soul.observation.received'
+  | 'soul.vagus.control';
 
 export type VagusSignal<T = unknown> = {
   id: string;
@@ -51,7 +53,7 @@ export class VagusBus {
     };
 
     const handlers = [...(this.subscriptions.get(kind) ?? [])];
-    await Promise.all(handlers.map(handler => handler(signal)));
+    await Promise.all(handlers.map(handler => handler(kind==='soul.observation.received'||kind==='soul.vagus.control'?structuredClone(signal):signal)));
     return signal;
   }
 
