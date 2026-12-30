@@ -1,3 +1,7 @@
+import {sendTo as sendSaraPeer} from './soul-mesh/peer-client.ts';
+import {saraMeshPlan,saraMeshRelay,saraShadow} from './soul-mesh/SaraMeshRouting.ts';
+const sendSara=async(cap:string,payload:Record<string,unknown>,corr:string)=>(await sendSaraPeer('N01',cap,payload,17000,0,corr)).payload;
+import { signGoLegacyResponse } from './soul-mesh/GoMeshCanonical.ts';
 import { createHmac, timingSafeEqual, randomUUID } from 'node:crypto';
 import { SOUL_MESH_CAPABILITIES } from '../src/soul-mesh/SoulMeshCapabilities';
 import { SOUL_MESH_CONTRACT_VERSION } from '../src/soul-mesh/SoulMeshProtocol';
@@ -124,6 +128,10 @@ function normalizeSaraPayload(capability: string, payload: unknown, correlationI
 }
 
 async function callSara(capability:string, payload:unknown, correlationId:string): Promise<unknown> {
+  const plan=saraMeshPlan(capability);capability=plan.base;
+  const relayPayload=normalizeSaraPayload(capability,payload,correlationId);
+  if(plan.route==='mesh')return saraMeshRelay(sendSara,plan.capability,relayPayload,correlationId);
+
   if(!SARA_URL || (capability!=='sara.health' && !SARA_TOKEN)) throw new Error('SARA_SERVICE_NOT_CONFIGURED');
   const routes:Record<string,string>={
     'sara.health':'/health','sara.cycle':'/v1/cycle','sara.audit':'/v1/audit','sara.regenerate':'/v1/regenerate',
@@ -142,6 +150,7 @@ async function callSara(capability:string, payload:unknown, correlationId:string
     const echoedHeader=response.headers.get('X-Correlation-ID');
     if(echoedHeader && echoedHeader !== correlationId)throw new Error('SARA_CORRELATION_ID_MISMATCH');
     if(isRecord(body) && typeof body.correlation_id === 'string' && body.correlation_id !== correlationId)throw new Error('SARA_CORRELATION_ID_MISMATCH');
+    await saraShadow(sendSara,plan,relayPayload,correlationId,body);
     return body;
   } finally { clearTimeout(timer); }
 }
@@ -173,7 +182,7 @@ function canonicalLegacyResponse(body: {
 
 function signEnvelope(body: any, nonce: string, secret: string): string {
   if (Buffer.byteLength(secret, 'utf8') < 32) throw new Error('SOUL_MESH_HMAC_SECRET_TOO_SHORT');
-  return createHmac('sha256', secret).update(canonicalLegacyResponse(body, nonce), 'utf8').digest('hex');
+  return body.target==='N07'?signGoLegacyResponse(body,secret,nonce):createHmac('sha256', secret).update(canonicalLegacyResponse(body, nonce), 'utf8').digest('hex');
 }
 
 const envelope = (m: MeshMessage, kind: 'response'|'error', payload: unknown, status = 200) => {
