@@ -1,6 +1,6 @@
 import { SoulMeshCapabilityExecutor } from './SoulMeshCapabilityExecutor';
 import { createN02AIProviderBridge } from './N02AIProviderBridge';
-import { generateWithOllama, ollamaConfigured } from './N02OllamaProviderBridge';
+import { generateWithOllama, ollamaConfigured, strictLocalOllama } from './N02OllamaProviderBridge';
 import { SoulMeshAgentRegistry } from './SoulMeshAgentRegistry';
 import { createSoulMeshAgent } from './SoulMeshAgentContract';
 import { requestPeerCapability } from '../../api/soul-mesh/peer-client';
@@ -47,6 +47,11 @@ for (const [capability, handler] of Object.entries(handlers)) {
     throw new Error(`N02_CAPABILITY_NOT_DECLARED:${capability}`);
   }
   n02CapabilityRuntime.register(capability, async message => {
+    // Strict local-only route cannot request a secondary provider or orbital preflight.
+    if (capability === 'ai.generate.ollama' && strictLocalOllama()) {
+      if (String((message.meta as Record<string, unknown> | undefined)?.prefrontal_orbital ?? '').toLowerCase() === 'true') throw new Error('LOCAL_OLLAMA_SECONDARY_PROVIDER_FORBIDDEN');
+      return handler(message);
+    }
     const orbital = await runRequestedOrbitalPreflight(message);
     const result = await handler(message);
     return orbital === undefined ? result : { orbital_preflight: orbital, result };
